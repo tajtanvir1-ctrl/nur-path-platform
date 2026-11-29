@@ -24,6 +24,18 @@
         },
         "title": "NotReadyStatus",
         "type": "object"
+      },
+      "ReadyStatus": {
+        "properties": {
+          "status": {
+            "const": "ready",
+            "default": "ready",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "ReadyStatus",
+        "type": "object"
       }
     }
   },
@@ -55,6 +67,16 @@
       "get": {
         "operationId": "ready_api_v1_health_ready_get",
         "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
           "503": {
             "content": {
               "application/json": {
@@ -63,7 +85,7 @@
                 }
               }
             },
-            "description": "Successful Response"
+            "description": "Database not ready"
           }
         },
         "summary": "Ready"
