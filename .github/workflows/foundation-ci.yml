@@ -133,7 +133,7 @@ jobs:
       - name: Install isolated database test dependencies
         run: |
           python -m venv .venv-db
-          .venv-db/bin/python -m pip install --only-binary=:all: --no-deps -r backend/requirements-linux-py313.lock -r backend/requirements-db-linux-py313.lock
+          .venv-db/bin/python -m pip install --only-binary=:all: --no-deps -r backend/requirements-linux-py313.lock -r backend/requirements-db-linux-py313.lock -r backend/requirements-auth-linux-py313.lock
           .venv-db/bin/python -m pip check
       - name: Test migration and real PostgreSQL constraints
         run: |

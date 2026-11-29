@@ -875,6 +875,36 @@
         "packages/api-contracts/openapi.json": "97714164ce0e67996583b231b9345ae2f3cb4c5c"
       },
       "limits": "Local HTTP tests use mock verifier/resolver/locale adapters; actual provider session, database credential integration and Flutter sign-in not yet tested. CI pending. No production activation."
+    },
+    {
+      "id": "NP-EV-AUTH001-V023-CI-006",
+      "task": "NP-AUTH-001",
+      "source_commit": "f99451f920b3a2709b208a3a4373d1a37fc30353",
+      "foundation": {
+        "run_id": 46262925827,
+        "all_four_jobs": "PASS",
+        "backend_tests": 58,
+        "db_tests": 32,
+        "crypto_tests": 26,
+        "governance_tests": 23,
+        "openapi": "PASS",
+        "flutter": "PASS"
+      },
+      "protected_neon": {
+        "run_id": 46262925904,
+        "all_two_jobs": "PASS",
+        "client_tls": "PASS",
+        "readiness_http": 200
+      },
+      "limits": "Existing account HTTP tests use injected adapters; no actual provider sign-in."
+    },
+    {
+      "id": "NP-EV-AUTH001-ACCOUNT-INTEGRATION-007",
+      "task": "NP-AUTH-001",
+      "baseline": "f99451f920b3a2709b208a3a4373d1a37fc30353",
+      "scope": "Candidate independent non-owner database account store and real disposable PostgreSQL/FastAPI/Ed25519 integration with synthetic session callback",
+      "status": "CI_NOT_RUN_AT_SUBMISSION",
+      "limits": "No live Neon provider session or production wiring; generated login roles/passwords restricted to disposable CI. No cloud mutations or credentials."
     }
   ]
 }
