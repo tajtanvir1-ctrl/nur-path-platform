@@ -41,7 +41,7 @@
     },
     {
       "id": "NP-UI-001",
-      "status": "BACKLOG",
+      "status": "IN_PROGRESS",
       "depends_on": [
         "NP-ARCH-001"
       ],
