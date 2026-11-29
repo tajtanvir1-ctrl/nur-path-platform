@@ -1,0 +1,6 @@
+# Candidate crypto test dependencies; not activated in the application runtime.
+# Require clean CI installation, pip check and security review before adoption.
+PyJWT==2.15.1
+cryptography==50.0.2
+cffi==2.0.0
+pycparser==3.0
