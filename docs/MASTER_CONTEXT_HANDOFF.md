@@ -11,3 +11,10 @@ Remaining blocker: direct client TLS not verified. Current container DNS resolut
 Next: verify new CI, obtain trusted network-enabled execution with private secret injection and run explicit live read-only probe. No owner credential for runtime, no secrets in public Git or unreviewed legacy workflow, no weaker TLS. Keep readiness 503 until verified; no next feature task until current skipped/pending scope closed or Founder changes priority. No production, paid plan, write policies, live user data, main merge or self-approved independent gate. Original parent preserved. V1 features 0/16 verified.
 
 Read AGENTS.md, RESOURCE_ADOPTION.md, TASKS.md, task/feature/gate/evidence/integration registries, APPROVAL_REGISTER.md, DEVELOPMENT_DATABASE.md, DATABASE_SCHEMA.md and DATA_DICTIONARY.md. Reconcile remote head and actual runner/automation state; no uninterrupted computing guarantee. Future Supabase Pro migration subject to separate approval and real rehearsal.
+
+
+## V0.13 continuation — 2026-11-29
+
+Supersedes the V0.12 direct-client TLS blocker above: authenticated Neon verification PASS at source 83afabfaa1893e2d84fd874c68adec7b0734f298, run 46231901433, authenticated job 141249359494. Exact PR environment rule corrected with Founder confirmation; existing password synchronized privately to the existing environment secret. Root cause isolated to driver CA lookup: SSL_CERT_FILE points to the runner trusted bundle while verify-full/system roots remain required. Actual logs show client TLS True and read-only role scope PASS. See docs/NEON_CONNECTION_VERIFICATION.md for evidence and remaining scope.
+
+NP-DB-001 remains IN_PROGRESS pending readiness integration, acceptance reconciliation, task/evidence registries and immutable versioned handoff. No independent gate approval, production or main merge. Next work should start from this verified connection baseline rather than repeating access setup.
