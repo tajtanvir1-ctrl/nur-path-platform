@@ -52,3 +52,6 @@ Read supplied TEACE V3 exact definition, recorded provenance and applicable rule
 
 ## V0.19 — Account audit and JWT proof
 Read-only access audit; prior foundation CI all jobs success. Added isolated asymmetric JWT proof, 26 local synthetic tests and dedicated candidate dependency CI. Exact source hashes matched. No new provider activation, cloud changes or verified sign-in.
+
+## V0.20 — JWT CI verification and credential routing
+Verified all four jobs of Run 46245119830; actual auth-proof logs 26 passed and pip check clean. Recorded secure least-privilege credential routing and access limits. No application code or provider settings changed in this increment.
