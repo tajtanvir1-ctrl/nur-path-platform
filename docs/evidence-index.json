@@ -653,6 +653,28 @@
       "candidate_widget_cases": 7,
       "execution": "NOT_VERIFIED",
       "limits": "No local Flutter runtime test performed in this increment; CI results must be inspected. Native visual/accessibility review and full UI acceptance pending."
+    },
+    {
+      "id": "NP-EV-UI001-ADAPTIVE-002",
+      "task": "NP-UI-001",
+      "verified_baseline": "3b136737583823d7aa1c74911bd95f932df2ce26",
+      "foundation_run": 46234443676,
+      "flutter_job": 141257548977,
+      "source_widget_tests": 7,
+      "staging_widget_tests": 7,
+      "analyzer": "PASS",
+      "backend_tests": 17,
+      "database_tests": 31,
+      "unittest": 23,
+      "neon_run": 46234443650,
+      "neon": "PASS",
+      "new_candidate": "f99225005bf6ae8fd4b7162c783e71625a4d6c6f",
+      "new_test_blob": "237bfa74448e4e0badf3186ba8d8089a82732a4e",
+      "new_test_cases": 3,
+      "new_ci_run": 46236965602,
+      "new_ci_status": "PENDING_AT_OBSERVATION",
+      "routing_policy": "NP-SKILL-ROUTING-001",
+      "limits": "New tests not locally executed; device and assistive technology review pending. No feature promoted."
     }
   ]
 }
