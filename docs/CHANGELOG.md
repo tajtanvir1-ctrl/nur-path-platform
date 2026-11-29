@@ -40,3 +40,6 @@ V0.14 final: protected actual Neon HTTP readiness 200 and fail-closed 503 checks
 
 ## V0.15 — Master authorization and UI foundation candidate
 Recorded explicit routine development authorization. Implemented adaptive navigation, shared palette/theme and preview panels, expanded widget tests. Remote source exact-match verified; CI/native/visual verification pending.
+
+## V0.16 — skill governance and UI verification
+Verified V0.15 CI: seven source and seven staged Flutter tests, analyzer and all foundation jobs PASS. Persisted Master Skill Routing Architecture, linked AGENTS.md, updated existing scheduler, added screen inventory/navigation map and three accessibility-related test candidates. New CI pending; UI acceptance not promoted.
