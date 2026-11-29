@@ -43,3 +43,6 @@ Recorded explicit routine development authorization. Implemented adaptive naviga
 
 ## V0.16 — skill governance and UI verification
 Verified V0.15 CI: seven source and seven staged Flutter tests, analyzer and all foundation jobs PASS. Persisted Master Skill Routing Architecture, linked AGENTS.md, updated existing scheduler, added screen inventory/navigation map and three accessibility-related test candidates. New CI pending; UI acceptance not promoted.
+
+## V0.17 — UI foundation acceptance
+Run 142 completed: 10 source + 10 staged Flutter checks, analyzer zero issues, all foundation jobs PASS. Scoped NP-UI-001 VERIFIED and acceptance/evidence recorded. No product feature or production approval. Next NP-AUTH-001.
