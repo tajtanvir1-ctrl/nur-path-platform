@@ -33,3 +33,5 @@
 - NP-ADR-018: Readiness is development-only and disabled by default; successful current authenticated probe is required for HTTP 200. Keep liveness independent, reject incorrect target, return generic 503 on failure. No cached success or production readiness claim. CI verifies through protected existing environment secret without new credential exposure.
 
 - NP-ADR-019: Use existing Flutter Material 3 components and centralized palette tokens, adaptive rail/compact bottom bar, existing four-language shell and explicit preview states, no new dependencies. Breakpoint 840 logical pixels and large-text fallback chosen provisionally; validate real devices and accessibility before release. Founder routine scope recorded in APPROVAL_REGISTER.md.
+
+- NP-ADR-020: Founder makes Master Skill Routing Architecture mandatory (NP-SKILL-ROUTING-001). Load exact relevant available definitions, disclose inaccessible definitions and fallback patterns, evidence-first pending-task closure. Existing hourly scheduler prompt updated; schedule unchanged.
