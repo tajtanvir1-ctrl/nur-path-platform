@@ -10,3 +10,6 @@ FastAPI runtime OpenAPI 3.1 is exported as packages/api-contracts/openapi.json. 
 Readiness remains intentionally fail-closed until real dependency probes exist. No credentials or internal exception details in health responses. These are operational endpoints, not product features.
 
 Future domain contracts must specify request/response schemas, authorization and ownership, errors, idempotency for mutations, pagination bounds, locale and time semantics, dependency availability and negative tests before implementation. Breaking contract changes require explicit review and versioning. Planned endpoints are not included in the runtime snapshot until implemented. Authentication and database adapters are provider-neutral; no direct client database credentials.
+
+## V0.14 readiness revision
+GET /api/v1/health/ready now documents 200 {"status":"ready"} when an explicitly enabled development-only database probe succeeds; 503 {"status":"not_ready"} when disabled, unconfigured or failed. Liveness is independent. No exception or secret returned. Runtime snapshot regenerated and locally verified (17 tests); protected real Neon readiness CI pending. This is database readiness, not product or production readiness.
