@@ -49,3 +49,6 @@ Run 142 completed: 10 source + 10 staged Flutter checks, analyzer zero issues, a
 
 ## V0.18 — TEACE V3 adoption and AUTH-001 boundary
 Read supplied TEACE V3 exact definition, recorded provenance and applicable rules, updated hourly automation without changing its schedule. Added provider-neutral authentication boundary, role/owner policy, initial threat model and 29 fixture tests. Actual backend CI 46 PASS, PostgreSQL 31 PASS and protected Neon regression PASS. Flutter run pending at observation. No live authentication, JWT crypto, user grants or new cloud changes.
+
+## V0.19 — Account audit and JWT proof
+Read-only access audit; prior foundation CI all jobs success. Added isolated asymmetric JWT proof, 26 local synthetic tests and dedicated candidate dependency CI. Exact source hashes matched. No new provider activation, cloud changes or verified sign-in.
