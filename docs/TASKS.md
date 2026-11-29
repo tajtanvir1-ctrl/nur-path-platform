@@ -23,3 +23,5 @@ V0.12: User requires skipped/pending work first. Run 79 22 DB tests PASS, zero s
 V0.14: NP-DB-001 remains IN_PROGRESS. Actual authenticated TLS and role scope passed Run 46231901433. Readiness implementation and OpenAPI updated; 17 local HTTP/contract tests pass. Protected real Neon readiness and full foundation CI pending. Verify exact source-compatible runs and finalize scoped acceptance before NP-UI-001 / NP-AUTH-001.
 
 V0.14 final: NP-DB-001 scoped VERIFIED. Foundation run 46233071963 all 3 jobs PASS; protected Neon run 46233072069 confirms actual FastAPI readiness 200, invalid/disabled 503, client TLS and read-only role scope. Neon revision read back. No skipped DB tests. Next NP-UI-001, then NP-AUTH-001 and NP-CI-001; Gate 01 blocked pending independent review. No product feature promoted.
+
+V0.15: Founder Master Development Authorization recorded. NP-UI-001 IN_PROGRESS: adaptive five-tab shell, shared design tokens, light/dark theme, four locale directions and seven candidate widget tests published. CI not yet verified. Finish UI acceptance and any failed/skipped verification before AUTH-001. DB-001 remains scoped VERIFIED.
