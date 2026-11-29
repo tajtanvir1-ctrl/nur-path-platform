@@ -601,6 +601,43 @@
         "status": "PENDING_AT_OBSERVATION"
       },
       "limits": "Development-only readiness disabled by default. HTTP 200 only on successful current probe. No production readiness, user auth, write permissions, or product feature verification."
+    },
+    {
+      "id": "NP-EV-DB001-ACCEPTANCE-007",
+      "task": "NP-DB-001",
+      "source_commit": "dd018d18a0842fc4b4eac1cd124c4a3937c8af9a",
+      "foundation": {
+        "run_id": 46233071963,
+        "result": "PASS",
+        "postgres_job": 141253124161,
+        "database_tests": 31,
+        "skipped": 0,
+        "backend_job": 141253124543,
+        "backend_tests": 17,
+        "unittest": 23,
+        "openapi": "PASS",
+        "flutter_job": 141253124338,
+        "flutter": "PASS"
+      },
+      "protected": {
+        "run_id": 46233072069,
+        "authenticated_job": 141253143799,
+        "result": "PASS",
+        "logs": [
+          "DIAGNOSTIC: driver connection established; client TLS: True",
+          "PASS: authenticated client TLS and read-only database role scope",
+          "PASS: real Neon FastAPI readiness HTTP 200",
+          "PASS: invalid target and disabled readiness return 503; liveness independent"
+        ]
+      },
+      "neon_readback": {
+        "branch": "nur-path-dev",
+        "default": false,
+        "state": "ready",
+        "revision": "0001_identity_foundation"
+      },
+      "acceptance": "docs/NP-DB-001_ACCEPTANCE.md",
+      "limits": "Scoped read-only development database readiness; no production, authenticated user identity flow or write policies; independent gate open."
     }
   ]
 }
