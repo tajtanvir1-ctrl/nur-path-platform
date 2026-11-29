@@ -939,6 +939,22 @@
         "https://github.com/neondatabase/website/blob/main/content/docs/auth/authentication-flow.md"
       ],
       "limits": "Managed Neon compatibility with upstream bearer session API must be established by actual successful and revoked session tests. MockTransport tests do not prove positive provider session. No secret access."
+    },
+    {
+      "id": "NP-EV-AUTH001-RUNTIME-010",
+      "task": "NP-AUTH-001",
+      "baseline": "20dcc4a0e247ecf28080a88f4f955c53f436d0f2",
+      "verified_prior_ci": {
+        "foundation": 46264683160,
+        "neon": 46264683091,
+        "backend": 87,
+        "postgres": 33,
+        "crypto": 26,
+        "governance": 23
+      },
+      "scope": "Explicit development-only runtime composition; candidate configuration tests",
+      "status": "CI_PENDING_AT_SUBMISSION",
+      "limits": "No live wiring, runtime credentials, positive session or cloud mutation. Browser and DNS unavailable. No gate promoted."
     }
   ]
 }
