@@ -51,7 +51,7 @@
     },
     {
       "id": "NP-AUTH-001",
-      "status": "BACKLOG",
+      "status": "IN_PROGRESS",
       "depends_on": [
         "NP-DB-001",
         "NP-ARCH-001"
