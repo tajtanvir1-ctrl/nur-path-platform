@@ -810,6 +810,50 @@
         "additional_keys": "not needed for current proof"
       },
       "limits": "Provider-specific live session/JWKS contract, dependency security assessment, identity mapping/RLS and real sign-in remain pending. No secret provisioning or live activation."
+    },
+    {
+      "id": "NP-EV-AUTH001-NEON-MIGRATION-004",
+      "task": "NP-AUTH-001",
+      "source_commit": "9d9d63a7f0d4097357e45e703129744fa5c17a0a",
+      "migration_blob": "99e982b130f5b9cd4426d054f6992ecab71a3802",
+      "ci": {
+        "run_id": 46254079086,
+        "all_four_jobs": "PASS",
+        "database": 32,
+        "backend": 46,
+        "crypto": 26,
+        "unittest": 23,
+        "flutter_source": 10,
+        "flutter_staging": 10
+      },
+      "neon": {
+        "branch": "nur-path-dev",
+        "previous_revision": "0001_identity_foundation",
+        "revision": "0002_identity_access",
+        "method": "22-statement guarded atomic connector transaction, SQL equivalent to reviewed migration source",
+        "tables_with_forced_rls": 4,
+        "public_table_access_revoked": 4,
+        "policies": 6,
+        "nologin_groups": 2,
+        "no_privileged_memberships": true,
+        "no_neon_admin_membership": true,
+        "existing_readiness_role_membership_in_new_groups": false,
+        "existing_readiness_role_sql": "PASS",
+        "parent_new_table_and_groups_absent": true,
+        "real_users_before": 0,
+        "real_sessions_before": 0
+      },
+      "auth_config": {
+        "require_email_verification": true,
+        "verify_email_on_sign_up": true,
+        "verify_email_on_sign_in": true,
+        "revoke_sessions_on_password_reset": true,
+        "auto_sign_in_after_verification": false,
+        "method": "otp",
+        "email_provider": "shared",
+        "parent_unchanged": true
+      },
+      "limits": "No real sign-in, email delivery, session revocation behavior, runtime identity/member login roles, HTTP/mobile auth or new driver TLS retest in this increment. RLS behavior tests are real disposable PostgreSQL CI; cloud readback is catalog verification. No live users or new credentials. Browser context unavailable; protected secret management not exposed."
     }
   ]
 }
