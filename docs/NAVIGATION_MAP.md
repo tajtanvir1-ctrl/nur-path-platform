@@ -1,0 +1,7 @@
+# Navigation map — NP-UI-001 foundation
+
+Implemented: MaterialApp home is a single stateful shell. Index 0 Home, 1 Quran, 2 Worship, 3 Nur AI, 4 More; identifiers home/quran/worship/nur-ai/more. Each destination renders a localized preview, not a routed feature screen. Selection stays in memory on resize; no persistence or deep-link claim. RTL follows Material localization for Arabic/Urdu; Bangla/English LTR. Wide layout rail at width >=840 and height >=600 logical pixels unless text scale >=1.5. Compact layout bottom navigation; selected-only label at width <360 or large text. These breakpoints are provisional design decisions.
+
+Future child routes: reserve feature-specific typed route contracts when implementation begins; avoid public deep links to unimplemented pages. Child routes must preserve tab state/back navigation, validate route parameters, re-check session and ownership, reject unauthorized access, handle missing/offline data and provide a safe return. Admin/scholar portals separate from mobile tabs. No route grants permission; server authorization required. Guest Quran/prayer access remains product target subject to actual feature implementation.
+
+Verification: V0.15 Run 46234443676 source and native staged tests seven each passed, analyzer zero issues. Further narrow/large text and contrast checks belong to the present candidate. Manual device/assistive technology and native compilation remain unverified.
