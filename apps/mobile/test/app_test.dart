@@ -59,4 +59,54 @@ void main() {
     expect(find.text('Development preview — features are not enabled yet.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('narrow Urdu shell keeps all destinations and selected label', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 640);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(const NurPathApp(locale: Locale('ur')));
+    await tester.pumpAndSettle();
+    final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+    expect(bar.destinations.length, 5);
+    expect(bar.labelBehavior, NavigationDestinationLabelBehavior.onlyShowSelected);
+    final home = tester.element(find.byKey(const ValueKey('foundation-tab-home')));
+    expect(Directionality.of(home), TextDirection.rtl);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('large text selects compact navigation without losing destinations', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1000, 700);
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(const NurPathApp(locale: Locale('en')));
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationRail), findsNothing);
+    final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+    expect(bar.destinations.length, 5);
+    expect(bar.labelBehavior, NavigationDestinationLabelBehavior.onlyShowSelected);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('foreground and background token pairs meet 4.5 contrast ratio', () {
+    double contrast(Color a, Color b) {
+      final x = a.computeLuminance();
+      final y = b.computeLuminance();
+      return ((x > y ? x : y) + 0.05) / ((x < y ? x : y) + 0.05);
+    }
+    for (final brightness in Brightness.values) {
+      final scheme = NurPathTokens.theme(brightness).colorScheme;
+      for (final pair in [
+        [scheme.primary, scheme.onPrimary],
+        [scheme.secondary, scheme.onSecondary],
+        [scheme.surface, scheme.onSurface],
+        [scheme.secondaryContainer, scheme.onSecondaryContainer],
+      ]) {
+        expect(contrast(pair[0], pair[1]), greaterThanOrEqualTo(4.5));
+      }
+    }
+  });
 }
