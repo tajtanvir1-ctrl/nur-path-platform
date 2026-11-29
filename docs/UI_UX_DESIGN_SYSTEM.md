@@ -8,3 +8,6 @@ Common components: app bar, tab shell, offline banner, async state, content prov
 
 ## V0.15 implementation candidate — 2026-11-29
 Shared palette tokens and light/dark theme implemented in apps/mobile/lib/main.dart; emerald/ivory/ink/sage light scheme, seed-derived dark scheme, decorative gold rule. Five existing navigation destinations, localized titles and explicit development-only preview cards retained. Rail at >=840 logical px width and >=600 height unless large text; compact bottom navigation otherwise, selected-only labels below 360px or text scale >=1.5. Selection preserved in shell state across resize. Candidate widget suite: all five destinations, four locale directions, adaptive resize and dark theme. No religious text, live data or product functionality. CI and visual/native accessibility testing pending. No full design system or feature acceptance implied.
+
+## V0.16 scoped foundation verified
+Run 46236965602: 10 source and 10 staged tests pass, zero analyzer issues. New cases cover 320px Urdu RTL, 200% text scale, and contrast >=4.5 for four selected color pairs in both themes. See NP-UI-001_ACCEPTANCE.md, SCREEN_INVENTORY.md and NAVIGATION_MAP.md. Scope is shell and design tokens only; real device/manual accessibility, fonts, full contrast and all domain screen states remain release requirements.
