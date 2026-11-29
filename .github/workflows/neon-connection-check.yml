@@ -2,7 +2,7 @@ name: Neon development connection verification
 on:
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/neon-connection-check.yml', 'backend/app/database_probe.py', 'backend/app/database_config.py', 'backend/requirements*', 'scripts/check_runtime_database.py']
+    paths: ['.github/workflows/neon-connection-check.yml', 'backend/app/database_probe.py', 'backend/app/database_config.py', 'backend/app/readiness.py', 'backend/app/main.py', 'backend/tests/test_readiness.py', 'packages/api-contracts/openapi.json', 'backend/requirements*', 'scripts/check_runtime_database.py']
 permissions:
   contents: read
 concurrency:
@@ -92,4 +92,21 @@ jobs:
               print('FAIL: authenticated development database probe', file=sys.stderr)
               raise SystemExit(1) from None
           print('PASS: authenticated client TLS and read-only database role scope')
+          from fastapi.testclient import TestClient
+          from app.main import app
+          os.environ.update(NP_ENV='development', NP_DB_READINESS_ENABLED='1',
+                            NP_DB_RUNTIME_URL=url.render_as_string(hide_password=False))
+          with TestClient(app) as client:
+              response = client.get('/api/v1/health/ready')
+              assert response.status_code == 200 and response.json() == {'status': 'ready'}, 'live readiness failed'
+              print('PASS: real Neon FastAPI readiness HTTP 200')
+              os.environ['NP_DB_EXPECTED_HOST'] = 'invalid.example.invalid'
+              response = client.get('/api/v1/health/ready')
+              assert response.status_code == 503 and response.json() == {'status': 'not_ready'}, 'unsafe target not rejected'
+              os.environ['NP_DB_EXPECTED_HOST'] = host
+              os.environ['NP_DB_READINESS_ENABLED'] = '0'
+              response = client.get('/api/v1/health/ready')
+              assert response.status_code == 503 and response.json() == {'status': 'not_ready'}, 'disabled readiness not rejected'
+              assert client.get('/api/v1/health/live').json() == {'status': 'alive'}
+              print('PASS: invalid target and disabled readiness return 503; liveness independent')
           PY
