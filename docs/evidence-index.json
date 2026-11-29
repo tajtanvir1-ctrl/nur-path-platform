@@ -736,6 +736,43 @@
         "actual_readiness": "HTTP 200 PASS"
       },
       "limits": "Synthetic adapter fixtures only, not real JWT crypto, provider sessions, user mapping or RLS. No HTTP auth wiring, live auth, dependency addition or cloud mutation. No local tests claimed. AUTH-001 remains IN_PROGRESS."
+    },
+    {
+      "id": "NP-EV-AUTH001-JWT-PROOF-002",
+      "task": "NP-AUTH-001",
+      "baseline": "9b6223a1d3567099726e982d93bf8bf958ec831b",
+      "prior_ci": {
+        "run_id": 46239020210,
+        "all_three_jobs": "PASS"
+      },
+      "source_commit": "0533648b57b0167f35e7367283b961080eba855f",
+      "blobs": {
+        "backend/app/jwt_verifier.py": "4b42cd445618cf82443f4ecf153f067edd4044fe",
+        "backend/auth_tests/test_jwt_verifier.py": "5fd2ed912a3190bca89955bd396855cd68a9bdb8"
+      },
+      "local": {
+        "python": "3.13.5",
+        "pyjwt": "2.13.0",
+        "cryptography": "46.0.4",
+        "tests": 26,
+        "failed": 0,
+        "scope": "Real synthetic Ed25519 signature/claim tests, mocked purpose/session validator; exact remote Git blob match"
+      },
+      "candidate_ci": {
+        "run_id": 46245119830,
+        "pyjwt": "2.15.1",
+        "cryptography": "50.0.2",
+        "status": "PENDING_AT_OBSERVATION"
+      },
+      "provider": "Existing Neon Better Auth/JWKS configuration read-only verified; actual token format/algorithm/issuer/audience and session contract not verified",
+      "refs": [
+        "https://better-auth.com/docs/plugins/jwt",
+        "https://better-auth.com/docs/plugins/oauth-provider/resource-server",
+        "https://pyjwt.readthedocs.io/en/latest/api.html",
+        "https://pypi.org/project/PyJWT/2.15.1/",
+        "https://pypi.org/project/cryptography/50.0.2/"
+      ],
+      "limitations": "Offline proof returns SignedIdentity, not a live TokenVerifier adapter. No live JWT, JWKS fetching/rotation, provider purpose/session implementation, DB mapping or HTTP auth. Local versions differ from candidate clean CI pins; dependency security review pending. No cloud changes."
     }
   ]
 }
