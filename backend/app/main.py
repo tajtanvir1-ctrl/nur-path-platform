@@ -5,8 +5,10 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from app.readiness import database_ready
+from app.account_api import router as account_router
 
 app = FastAPI(title='Nur Path', version='0.1.0')
+app.include_router(account_router)
 
 
 class LiveStatus(BaseModel):

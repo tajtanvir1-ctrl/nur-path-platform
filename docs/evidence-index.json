@@ -854,6 +854,27 @@
         "parent_unchanged": true
       },
       "limits": "No real sign-in, email delivery, session revocation behavior, runtime identity/member login roles, HTTP/mobile auth or new driver TLS retest in this increment. RLS behavior tests are real disposable PostgreSQL CI; cloud readback is catalog verification. No live users or new credentials. Browser context unavailable; protected secret management not exposed."
+    },
+    {
+      "id": "NP-EV-AUTH001-ACCOUNT-HTTP-005",
+      "task": "NP-AUTH-001",
+      "baseline": "f7c0ce456f8f35885904e58929ef75aeef49e614",
+      "scope": "Current-account HTTP boundary; unconfigured service fails closed; server-derived actor and locale; duplicate bearer rejected; no-store",
+      "local": {
+        "python": "3.13",
+        "fastapi": "0.128.2",
+        "pydantic": "2.13.5",
+        "red": "missing module",
+        "green": 12,
+        "skips": 0
+      },
+      "source_blobs": {
+        "backend/app/account_api.py": "67827204df9c6589c17595177cfd535eed414459",
+        "backend/app/main.py": "ac46754e50bb10f6edc50cdbbeeb6d4b92bd5265",
+        "backend/tests/test_account_api.py": "254b006192aef613299b450da05e0ae5d3edd824",
+        "packages/api-contracts/openapi.json": "97714164ce0e67996583b231b9345ae2f3cb4c5c"
+      },
+      "limits": "Local HTTP tests use mock verifier/resolver/locale adapters; actual provider session, database credential integration and Flutter sign-in not yet tested. CI pending. No production activation."
     }
   ]
 }

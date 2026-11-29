@@ -1,6 +1,52 @@
 {
   "components": {
     "schemas": {
+      "AccountError": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "title": "AccountError",
+        "type": "object"
+      },
+      "AccountView": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "locale": {
+            "enum": [
+              "bn",
+              "en",
+              "ar",
+              "ur"
+            ],
+            "title": "Locale",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "roles",
+          "locale"
+        ],
+        "title": "AccountView",
+        "type": "object"
+      },
       "LiveStatus": {
         "properties": {
           "status": {
@@ -36,6 +82,21 @@
         },
         "title": "ReadyStatus",
         "type": "object"
+      },
+      "Role": {
+        "enum": [
+          "member",
+          "scholar",
+          "admin"
+        ],
+        "title": "Role",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -45,6 +106,49 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/account/me": {
+      "get": {
+        "operationId": "current_account_api_v1_account_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountError"
+                }
+              }
+            },
+            "description": "Authentication rejected"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountError"
+                }
+              }
+            },
+            "description": "Account unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Current Account"
+      }
+    },
     "/api/v1/health/live": {
       "get": {
         "operationId": "live_api_v1_health_live_get",
