@@ -31,7 +31,7 @@
     },
     {
       "id": "NP-DB-001",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "depends_on": [
         "NP-ARCH-001"
       ],
