@@ -37,3 +37,6 @@ Real PostgreSQL CI 22/22 pass, prior skipped case resolved. First migration appl
 Reverified authenticated Neon PASS and added fail-closed development readiness, 11 new HTTP tests (17 total), versioned OpenAPI snapshot and protected actual driver-backed FastAPI readiness test. Source hashes matched. CI pending; DB-001 not promoted.
 
 V0.14 final: protected actual Neon HTTP readiness 200 and fail-closed 503 checks PASS; all three foundation CI jobs PASS. DB-001 scoped VERIFIED, integration registry reconciled. No new feature, release or production approval.
+
+## V0.15 — Master authorization and UI foundation candidate
+Recorded explicit routine development authorization. Implemented adaptive navigation, shared palette/theme and preview panels, expanded widget tests. Remote source exact-match verified; CI/native/visual verification pending.
