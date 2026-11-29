@@ -638,6 +638,21 @@
       },
       "acceptance": "docs/NP-DB-001_ACCEPTANCE.md",
       "limits": "Scoped read-only development database readiness; no production, authenticated user identity flow or write policies; independent gate open."
+    },
+    {
+      "id": "NP-EV-UI001-ADAPTIVE-SHELL-001",
+      "task": "NP-UI-001",
+      "baseline": "2aade1918cd8068b6f7ba05e321d40e23f89c613",
+      "authorization": "NP-FOUNDER-MASTER-AUTH-001",
+      "source_commit": "c5d33cc928989313a1dc748330efddbd6cf58eba",
+      "source_blobs": {
+        "apps/mobile/lib/main.dart": "a725fe85601d20a8ee710c75d531a820e506eab2",
+        "apps/mobile/test/app_test.dart": "c3a0ff40fed7733895be8b171dd8f57bd63172d4"
+      },
+      "source_readback": "exact match",
+      "candidate_widget_cases": 7,
+      "execution": "NOT_VERIFIED",
+      "limits": "No local Flutter runtime test performed in this increment; CI results must be inspected. Native visual/accessibility review and full UI acceptance pending."
     }
   ]
 }
