@@ -773,6 +773,43 @@
         "https://pypi.org/project/cryptography/50.0.2/"
       ],
       "limitations": "Offline proof returns SignedIdentity, not a live TokenVerifier adapter. No live JWT, JWKS fetching/rotation, provider purpose/session implementation, DB mapping or HTTP auth. Local versions differ from candidate clean CI pins; dependency security review pending. No cloud changes."
+    },
+    {
+      "id": "NP-EV-AUTH001-JWT-CI-003",
+      "task": "NP-AUTH-001",
+      "run_id": 46245119830,
+      "source_commit": "39e9c63ecc13a7c0d197160e915447132db0ba78",
+      "jobs": [
+        {
+          "name": "auth-proof",
+          "id": 141290618969,
+          "result": "PASS",
+          "tests": 26,
+          "pip_check": "PASS"
+        },
+        {
+          "name": "flutter",
+          "id": 141290619168,
+          "result": "PASS"
+        },
+        {
+          "name": "postgres",
+          "id": 141290619243,
+          "result": "PASS"
+        },
+        {
+          "name": "backend",
+          "id": 141290619304,
+          "result": "PASS"
+        }
+      ],
+      "scope": "Clean pinned dependency CI and synthetic JWT proof; all four jobs completed successfully",
+      "access": {
+        "neon_better_auth_config": "read-only available",
+        "browser": "originating context unavailable",
+        "additional_keys": "not needed for current proof"
+      },
+      "limits": "Provider-specific live session/JWKS contract, dependency security assessment, identity mapping/RLS and real sign-in remain pending. No secret provisioning or live activation."
     }
   ]
 }
