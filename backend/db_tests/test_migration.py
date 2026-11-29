@@ -17,7 +17,7 @@ def test_offline_sql(capsys):
     command.upgrade(Config(str(ROOT / 'alembic.ini')), 'head', sql=True)
     sql = capsys.readouterr().out
     assert 'CREATE SCHEMA nurpath' in sql
-    for name in ('principals', 'external_identities', 'preferences'):
+    for name in ('principals', 'external_identities', 'preferences', 'principal_roles'):
         assert f'CREATE TABLE nurpath.{name}' in sql
         assert f'ALTER TABLE nurpath.{name} ENABLE ROW LEVEL SECURITY' in sql
         assert f'ALTER TABLE nurpath.{name} FORCE ROW LEVEL SECURITY' in sql
@@ -51,9 +51,9 @@ def test_actual_postgres_schema_and_deny_by_default():
     try:
         with engine.connect() as connection:
             assert tuple(connection.execute(text('SELECT current_database(), current_user')).one()) == ('nurpath_ci', 'nurpath_ci')
-            assert connection.execute(text('SELECT version_num FROM nurpath_alembic_version')).scalar_one() == '0001_identity_foundation'
+            assert connection.execute(text('SELECT version_num FROM nurpath_alembic_version')).scalar_one() == '0002_identity_access'
             rows = connection.execute(text("SELECT c.relname, c.relrowsecurity, c.relforcerowsecurity FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='nurpath' AND c.relkind='r' ORDER BY c.relname")).all()
-            assert [tuple(r) for r in rows] == [(n, True, True) for n in ('external_identities', 'preferences', 'principals')]
+            assert [tuple(r) for r in rows] == [(n, True, True) for n in ('external_identities', 'preferences', 'principal_roles', 'principals')]
             uid = uuid4()
             connection.execute(text('INSERT INTO nurpath.principals(id) VALUES (:id)'), {'id': uid})
             connection.execute(text("INSERT INTO nurpath.external_identities VALUES ('https://issuer.invalid', 'fixture', :id)"), {'id': uid})
