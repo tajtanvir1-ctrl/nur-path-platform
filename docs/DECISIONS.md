@@ -38,3 +38,5 @@
 
 - NP-ADR-020: Adopt supplied TEACE V3 as instruction-driven routing under existing master policy; preserve actual tool permissions and approval hierarchy. No external reference-stack installation or fabricated efficiency metrics.
 - NP-ADR-021: Separate cryptographic token verification from authoritative server principal mapping and policy. Deny malformed/unmapped/disabled/expired identities and cross-owner access by default, including privileged roles. No client role trust or automatic email linking. Concrete verifier/session and least-privilege database policies require distinct verified implementation before wiring HTTP authentication.
+
+- NP-ADR-020: Separate cryptographic JWT proof from provider-specific purpose/session checks. Use library crypto, trusted static Ed25519 key for synthetic proof, provisional <=900s lifetime and explicit positive callback, never infer actual Neon JWT contract. Newer dependency candidate versions tested separately before runtime adoption. Do not conflate user login with service connector access or provision unnecessary providers.
