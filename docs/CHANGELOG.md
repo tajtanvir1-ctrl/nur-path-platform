@@ -32,3 +32,6 @@ Added strict external PostgreSQL URL validator and 18 tests. Local DB regression
 
 ## V0.12 — Pending DB verification remediation
 Real PostgreSQL CI 22/22 pass, prior skipped case resolved. First migration applied to isolated Neon dev branch; dedicated read-only role and negative permissions verified. New secure live client probe and nine mocked tests published. External TLS remains blocked on network DNS; no app readiness promotion or next feature task.
+
+## V0.14 — Database readiness integration
+Reverified authenticated Neon PASS and added fail-closed development readiness, 11 new HTTP tests (17 total), versioned OpenAPI snapshot and protected actual driver-backed FastAPI readiness test. Source hashes matched. CI pending; DB-001 not promoted.
