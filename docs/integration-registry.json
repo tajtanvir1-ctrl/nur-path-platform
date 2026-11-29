@@ -16,21 +16,25 @@
     },
     {
       "id": "NP-INT-HEALTH-READY",
-      "status": "LOCALLY_VERIFIED",
+      "status": "VERIFIED",
       "method": "GET",
       "path": "/api/v1/health/ready",
-      "expected_status": 503,
+      "expected_status": 200,
       "operation_id": "ready_api_v1_health_ready_get",
-      "data_access": "none",
+      "data_access": "Development-only read-only database probe",
       "tests": [
         "backend/tests/test_health.py",
-        "backend/tests/test_contract_snapshot.py"
-      ]
+        "backend/tests/test_contract_snapshot.py",
+        "backend/tests/test_readiness.py"
+      ],
+      "failure_status": 503,
+      "evidence": "NP-EV-DB001-ACCEPTANCE-007"
     },
     {
       "id": "NP-INT-DB",
-      "status": "PLANNED",
-      "note": "Neon connector SQL verified; app integration not run"
+      "status": "VERIFIED",
+      "note": "Development-only authenticated read-only readiness; no user authentication/write grant or production integration",
+      "evidence": "NP-EV-DB001-ACCEPTANCE-007"
     },
     {
       "id": "NP-INT-MOBILE",
