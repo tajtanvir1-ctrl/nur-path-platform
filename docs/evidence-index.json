@@ -699,6 +699,43 @@
       "acceptance": "docs/NP-UI-001_ACCEPTANCE.md",
       "routing": "NP-SKILL-ROUTING-001",
       "limits": "Scoped shell only; device, assistive technology, feature behavior, native binaries and independent review remain pending."
+    },
+    {
+      "id": "NP-EV-AUTH001-BOUNDARY-001",
+      "task": "NP-AUTH-001",
+      "baseline": "9bdb9202be560df5589377539cfd5865cc678c53",
+      "source_commit": "796783b8b5f531da870429ca10ac91aa35541bdd",
+      "source_blobs": {
+        "backend/app/auth_boundary.py": "bbd97c75cefeb5d558ffcd0422155e46161039ba",
+        "backend/tests/test_auth_boundary.py": "ddec04363d2100ffe872c4a692ebe5359272ec41"
+      },
+      "teace": {
+        "name": "teace-v3",
+        "version": "3.0",
+        "source": "Cognitive Mesh Architecture.md",
+        "sha256": "67b57e850b0be05be5c6394f2777951320954f7ec595d125c0c46c9985f41647",
+        "policy_commit": "612440d2b4ebef3071f80052f18b2f75a644f2d7",
+        "mode": "instruction-driven L3; no external runtime installation"
+      },
+      "ci": {
+        "source_compatible_commit": "8e1659f817e9230579e47f75d61dc2ab7e703b6d",
+        "run_id": 46239020210,
+        "backend_job": 141271481886,
+        "backend_tests": 46,
+        "new_auth_boundary_tests": 29,
+        "unittest": 23,
+        "openapi": "PASS",
+        "postgres_job": 141271482075,
+        "postgres_tests": 31,
+        "flutter": "IN_PROGRESS_AT_OBSERVATION"
+      },
+      "neon_regression": {
+        "run_id": 46239020166,
+        "result": "both jobs success",
+        "authenticated_job": 141271519862,
+        "actual_readiness": "HTTP 200 PASS"
+      },
+      "limits": "Synthetic adapter fixtures only, not real JWT crypto, provider sessions, user mapping or RLS. No HTTP auth wiring, live auth, dependency addition or cloud mutation. No local tests claimed. AUTH-001 remains IN_PROGRESS."
     }
   ]
 }
