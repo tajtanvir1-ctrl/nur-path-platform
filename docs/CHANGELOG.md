@@ -46,3 +46,6 @@ Verified V0.15 CI: seven source and seven staged Flutter tests, analyzer and all
 
 ## V0.17 — UI foundation acceptance
 Run 142 completed: 10 source + 10 staged Flutter checks, analyzer zero issues, all foundation jobs PASS. Scoped NP-UI-001 VERIFIED and acceptance/evidence recorded. No product feature or production approval. Next NP-AUTH-001.
+
+## V0.18 — TEACE V3 adoption and AUTH-001 boundary
+Read supplied TEACE V3 exact definition, recorded provenance and applicable rules, updated hourly automation without changing its schedule. Added provider-neutral authentication boundary, role/owner policy, initial threat model and 29 fixture tests. Actual backend CI 46 PASS, PostgreSQL 31 PASS and protected Neon regression PASS. Flutter run pending at observation. No live authentication, JWT crypto, user grants or new cloud changes.
