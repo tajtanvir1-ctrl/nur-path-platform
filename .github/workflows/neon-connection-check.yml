@@ -2,7 +2,7 @@ name: Neon development connection verification
 on:
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/neon-connection-check.yml', 'backend/app/database_probe.py', 'backend/app/database_config.py', 'backend/app/readiness.py', 'backend/app/main.py', 'backend/tests/test_readiness.py', 'packages/api-contracts/openapi.json', 'backend/requirements*', 'scripts/check_runtime_database.py']
+    paths: ['.github/workflows/neon-connection-check.yml', 'backend/app/database_probe.py', 'backend/app/database_config.py', 'backend/app/readiness.py', 'backend/app/main.py', 'backend/app/neon_session.py', 'backend/tests/test_neon_session.py', 'backend/tests/test_readiness.py', 'packages/api-contracts/openapi.json', 'backend/requirements*', 'scripts/check_runtime_database.py']
 permissions:
   contents: read
 concurrency:
@@ -33,6 +33,30 @@ jobs:
                   raise RuntimeError('PostgreSQL refused TLS')
               with ssl.create_default_context().wrap_socket(sock, server_hostname=host) as tls:
                   print('PASS: certificate chain and hostname verification; TLS', tls.version())
+          PY
+      - name: Verify managed Auth rejects missing and invalid sessions
+        run: |
+          python3 - <<'PY'
+          import http.client, json, secrets, ssl
+          host = 'ep-blue-hat-bbcq2heq.neonauth.c-15.us-east-1.aws.neon.tech'
+          for token in (None, secrets.token_hex(32)):
+              conn = http.client.HTTPSConnection(host, timeout=15, context=ssl.create_default_context())
+              try:
+                  headers = {'Accept':'application/json', 'Cache-Control':'no-store'}
+                  if token:
+                      headers['Authorization'] = 'Bearer ' + token
+                  conn.request('GET', '/neondb/auth/get-session?disableCookieCache=true', headers=headers)
+                  response = conn.getresponse()
+                  body = response.read(65537)
+                  assert len(body) <= 65536, 'oversized provider response'
+                  if response.status == 200:
+                      data = json.loads(body)
+                      assert data is None or (isinstance(data,dict) and 'session' in data and data['session'] is None and data.get('user') is None), 'unexpected session'
+                  else:
+                      assert response.status == 401, 'unexpected auth status: ' + str(response.status)
+                  print('PASS: managed Auth rejects ' + ('invalid bearer' if token else 'missing session'))
+              finally:
+                  conn.close()
           PY
   authenticated-readonly:
     if: github.event.pull_request.number == 1 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/NP-CORE-001-foundation'

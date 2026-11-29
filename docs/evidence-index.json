@@ -905,6 +905,40 @@
       "scope": "Candidate independent non-owner database account store and real disposable PostgreSQL/FastAPI/Ed25519 integration with synthetic session callback",
       "status": "CI_NOT_RUN_AT_SUBMISSION",
       "limits": "No live Neon provider session or production wiring; generated login roles/passwords restricted to disposable CI. No cloud mutations or credentials."
+    },
+    {
+      "id": "NP-EV-AUTH001-V024-CI-008",
+      "task": "NP-AUTH-001",
+      "source_commit": "c3a1313b452f5a12320baafcae837f5505c0addc",
+      "foundation": {
+        "run_id": 46263672067,
+        "all_four_jobs": "PASS",
+        "backend": 58,
+        "postgres": 33,
+        "crypto": 26,
+        "governance": 23,
+        "flutter": "PASS"
+      },
+      "neon": {
+        "run_id": 46263672081,
+        "both_jobs": "PASS",
+        "tls": "PASS",
+        "readiness": 200
+      },
+      "scope": "Real separate disposable PostgreSQL login + synthetic JWT + FastAPI integration, provider session still synthetic."
+    },
+    {
+      "id": "NP-EV-AUTH001-NEON-SESSION-009",
+      "task": "NP-AUTH-001",
+      "baseline": "c3a1313b452f5a12320baafcae837f5505c0addc",
+      "status": "CI_PENDING_AT_SUBMISSION",
+      "scope": "Candidate managed Auth opaque-session verifier and credential-free actual provider negative probe. No live adapter wiring, real user/session or cloud writes.",
+      "refs": [
+        "https://better-auth.com/docs/plugins/bearer",
+        "https://better-auth.com/docs/concepts/session-management",
+        "https://github.com/neondatabase/website/blob/main/content/docs/auth/authentication-flow.md"
+      ],
+      "limits": "Managed Neon compatibility with upstream bearer session API must be established by actual successful and revoked session tests. MockTransport tests do not prove positive provider session. No secret access."
     }
   ]
 }
