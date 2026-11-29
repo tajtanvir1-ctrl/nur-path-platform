@@ -71,6 +71,19 @@ jobs:
           url = URL.create('postgresql+psycopg', username='nurpath_app',
                            password=password, host=host, port=5432, database=database,
                            query={'sslmode':'verify-full','sslrootcert':'system'})
+          import psycopg
+          try:
+              with psycopg.connect(host=host, dbname=database, user='nurpath_app', password=password,
+                                  port=5432, sslmode='verify-full', sslrootcert='system', connect_timeout=10) as check:
+                  print('DIAGNOSTIC: driver connection established; client TLS:', bool(check.pgconn.ssl_in_use))
+          except Exception as exc:
+              category = 'connection_other'
+              for needle, label in [('password authentication failed','authentication'), ('root certificate','ca_configuration'), ('certificate verify failed','certificate_validation'), ('sslrootcert','ca_configuration'), ('timeout','timeout')]:
+                  if needle in str(exc).lower():
+                      category = label
+                      break
+              print('DIAGNOSTIC:', category, type(exc).__name__, 'SQLSTATE:', getattr(exc, 'sqlstate', None))
+              raise SystemExit(1) from None
           try:
               probe_runtime_database(url.render_as_string(hide_password=False),
                                      expected_host=host, expected_database=database)
