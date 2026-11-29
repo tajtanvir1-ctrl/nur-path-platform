@@ -35,3 +35,6 @@
 - NP-ADR-019: Use existing Flutter Material 3 components and centralized palette tokens, adaptive rail/compact bottom bar, existing four-language shell and explicit preview states, no new dependencies. Breakpoint 840 logical pixels and large-text fallback chosen provisionally; validate real devices and accessibility before release. Founder routine scope recorded in APPROVAL_REGISTER.md.
 
 - NP-ADR-020: Founder makes Master Skill Routing Architecture mandatory (NP-SKILL-ROUTING-001). Load exact relevant available definitions, disclose inaccessible definitions and fallback patterns, evidence-first pending-task closure. Existing hourly scheduler prompt updated; schedule unchanged.
+
+- NP-ADR-020: Adopt supplied TEACE V3 as instruction-driven routing under existing master policy; preserve actual tool permissions and approval hierarchy. No external reference-stack installation or fabricated efficiency metrics.
+- NP-ADR-021: Separate cryptographic token verification from authoritative server principal mapping and policy. Deny malformed/unmapped/disabled/expired identities and cross-owner access by default, including privileged roles. No client role trust or automatic email linking. Concrete verifier/session and least-privilege database policies require distinct verified implementation before wiring HTTP authentication.
