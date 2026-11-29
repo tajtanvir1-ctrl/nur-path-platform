@@ -55,6 +55,7 @@ jobs:
           .venv-db/bin/python -m pip check
       - name: Verify authenticated client TLS and role scope
         env:
+          SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
           NP_NEON_READONLY_PASSWORD: ${{ secrets.NP_NEON_READONLY_PASSWORD }}
         run: |
           .venv-db/bin/python - <<'PY'
