@@ -55,3 +55,6 @@ Read-only access audit; prior foundation CI all jobs success. Added isolated asy
 
 ## V0.20 — JWT CI verification and credential routing
 Verified all four jobs of Run 46245119830; actual auth-proof logs 26 passed and pip check clean. Recorded secure least-privilege credential routing and access limits. No application code or provider settings changed in this increment.
+
+
+V0.27: account runtime cleanup failure now preserves sanitized error and attempts all engines. Local runtime 15 PASS, backend 87 PASS, governance 23 PASS; OpenAPI and pip check PASS. Windows/Python 3.12 only; remote CI/live Auth pending. See handoffs/2026-11-30-NP-AUTH-001-V0.27.md. AUTH remains IN_PROGRESS; no gate promoted.

@@ -35,3 +35,6 @@ V0.18: NP-AUTH-001 IN_PROGRESS. TEACE V3 exact supplied definition adopted as in
 V0.19: AUTH-001 IN_PROGRESS. V0.18 foundation all three jobs verified PASS. Eight account logins reported, connector/browser access not verified; Neon Better Auth existing integration verified read-only. Offline JWT proof and 26 synthetic crypto tests PASS locally; separate pinned candidate CI Run 46245119830 pending. Actual provider token/session contract, JWKS rotation, mapping and RLS pending. No next task or live activation.
 
 V0.20: JWT candidate clean CI Run 46245119830 four jobs PASS, 26 crypto tests and pip check verified from logs. AUTH-001 remains IN_PROGRESS; actual provider-specific purpose/session/JWKS, identity mapping and RLS pending. No new keys needed for current proof; browser-based secret setup unavailable, optional providers deferred.
+
+
+V0.27: account runtime cleanup failure now preserves sanitized error and attempts all engines. Local runtime 15 PASS, backend 87 PASS, governance 23 PASS; OpenAPI and pip check PASS. Windows/Python 3.12 only; remote CI/live Auth pending. See handoffs/2026-11-30-NP-AUTH-001-V0.27.md. AUTH remains IN_PROGRESS; no gate promoted.

@@ -35,3 +35,6 @@ V0.18: TEACE V3 exact source supplied and hashed (67b57e850b0be05be5c6394f277795
 V0.19: Eight account logins reported, browser access unavailable; no new connector verification. Existing GitHub/Neon Better Auth read-only confirmed. JWT proof 26 local PASS, exact remote blobs; newer crypto CI 46245119830 pending. Evidence NP-EV-AUTH001-JWT-PROOF-002. Next verify clean CI, provider token purpose/session/JWKS contract, identity mapping/RLS. No live activation.
 
 V0.20: Clean candidate JWT CI verified 4/4, auth-proof 26 PASS and pip check. Evidence NP-EV-AUTH001-JWT-CI-003. Founder reaffirmed secure setup authority; no new secrets required or created, browser context unavailable. Next concrete provider/session and database authorization tests; no premature AUTH acceptance.
+
+
+V0.27: account runtime cleanup failure now preserves sanitized error and attempts all engines. Local runtime 15 PASS, backend 87 PASS, governance 23 PASS; OpenAPI and pip check PASS. Windows/Python 3.12 only; remote CI/live Auth pending. See handoffs/2026-11-30-NP-AUTH-001-V0.27.md. AUTH remains IN_PROGRESS; no gate promoted.

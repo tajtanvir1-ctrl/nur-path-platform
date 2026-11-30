@@ -40,3 +40,6 @@
 - NP-ADR-021: Separate cryptographic token verification from authoritative server principal mapping and policy. Deny malformed/unmapped/disabled/expired identities and cross-owner access by default, including privileged roles. No client role trust or automatic email linking. Concrete verifier/session and least-privilege database policies require distinct verified implementation before wiring HTTP authentication.
 
 - NP-ADR-020: Separate cryptographic JWT proof from provider-specific purpose/session checks. Use library crypto, trusted static Ed25519 key for synthetic proof, provisional <=900s lifetime and explicit positive callback, never infer actual Neon JWT contract. Newer dependency candidate versions tested separately before runtime adoption. Do not conflate user login with service connector access or provision unnecessary providers.
+
+
+V0.27: account runtime cleanup failure now preserves sanitized error and attempts all engines. Local runtime 15 PASS, backend 87 PASS, governance 23 PASS; OpenAPI and pip check PASS. Windows/Python 3.12 only; remote CI/live Auth pending. See handoffs/2026-11-30-NP-AUTH-001-V0.27.md. AUTH remains IN_PROGRESS; no gate promoted.

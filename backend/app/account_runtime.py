@@ -60,5 +60,9 @@ def build_development_account_service(*, environment, enabled, auth_url,
         return AccountService(verifier, store, store.read_locale)
     except Exception:
         for engine in engines:
-            engine.dispose()
+            try:
+                engine.dispose()
+            except Exception:
+                # Attempt every cleanup without exposing driver error details.
+                pass
         raise RuntimeError('account runtime unavailable') from None

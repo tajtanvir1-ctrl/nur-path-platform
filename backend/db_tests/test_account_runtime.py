@@ -71,3 +71,16 @@ def test_partial_engine_creation_disposes_first():
     with patch('app.account_runtime.create_engine', side_effect=[engine, RuntimeError('fixture-secret')]), patch('app.account_runtime.event.listen'), pytest.raises(RuntimeError,match='^account runtime unavailable$'):
         build_development_account_service(**config())
     engine.dispose.assert_called_once()
+
+
+def test_cleanup_failure_does_not_leak_or_skip_remaining_engines():
+    first, second = Mock(), Mock()
+    first.dispose.side_effect = RuntimeError('fixture-private-cleanup')
+    with patch('app.account_runtime.create_engine', side_effect=[first, second]), \
+            patch('app.account_runtime.event.listen'), \
+            patch('app.account_runtime.DatabaseAccountStore', side_effect=RuntimeError('fixture-private-store')), \
+            pytest.raises(RuntimeError, match='^account runtime unavailable$') as failure:
+        build_development_account_service(**config())
+    first.dispose.assert_called_once()
+    second.dispose.assert_called_once()
+    assert failure.value.__suppress_context__ is True

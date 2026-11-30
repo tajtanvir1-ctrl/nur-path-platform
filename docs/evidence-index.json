@@ -955,6 +955,20 @@
       "scope": "Explicit development-only runtime composition; candidate configuration tests",
       "status": "CI_PENDING_AT_SUBMISSION",
       "limits": "No live wiring, runtime credentials, positive session or cloud mutation. Browser and DNS unavailable. No gate promoted."
+    },
+    {
+      "id": "NP-EV-AUTH001-CLEANUP-011",
+      "task": "NP-AUTH-001",
+      "baseline": "ea009d2d08a7c40ba3a30900304b5ca6c70b6177",
+      "scope": "sanitized construction cleanup and all-engine disposal",
+      "local_tests": {
+        "runtime": 15,
+        "backend": 87,
+        "governance": 23,
+        "pre_fix_failures": 1
+      },
+      "status": "LOCAL_VERIFIED_REMOTE_PENDING",
+      "limits": "Windows Python 3.12.10; no live Auth, PostgreSQL or pinned Linux CI claim"
     }
   ]
 }
