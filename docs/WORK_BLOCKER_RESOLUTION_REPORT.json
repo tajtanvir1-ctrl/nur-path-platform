@@ -1,0 +1,294 @@
+{
+  "instruction": "NP-WORK-BLOCKER-RESOLUTION-001",
+  "status": "PARTIALLY_RESOLVED",
+  "branch": "feat/NP-CORE-001-foundation",
+  "recovered_remote_sha": "15a7af200fec3f7b13a57f7faa9ca2b8223ca639",
+  "verified_remote_source_sha": "9f991912561ee5d10abb25bc99256cf607fe312d",
+  "report_revision": "Documentation-only publication follows the verified source SHA. Consult Git history for the containing commit.",
+  "files_modified": [
+    ".github/workflows/foundation-ci.yml",
+    ".github/workflows/neon-connection-check.yml",
+    "apps/mobile/lib/development_account.dart",
+    "apps/mobile/lib/main.dart",
+    "apps/mobile/test/app_test.dart",
+    "backend/app/main.py",
+    "backend/db_tests/test_development_app.py",
+    "backend/requirements-dev.txt",
+    "backend/requirements-linux-py313.lock",
+    "docs/CHANGELOG.md",
+    "docs/DECISIONS.md",
+    "docs/MASTER_CONTEXT_HANDOFF.md",
+    "docs/MEMORY.md",
+    "docs/SECURITY_FINDINGS.md",
+    "docs/TASKS.md",
+    "docs/WORK_BLOCKER_RESOLUTION_REPORT.json",
+    "docs/WORK_BLOCKER_RESOLUTION_REPORT.md",
+    "docs/evidence-index.json",
+    "docs/handoffs/2026-12-03-NP-AUTH-001-V0.29.md",
+    "docs/handoffs/2026-12-03-NP-WORK-V0.30.md",
+    "scripts/check_account_roles.py",
+    "scripts/provision_development_account_roles.py"
+  ],
+  "github": {
+    "cli": "authenticated",
+    "rest": "authenticated",
+    "repo_permissions": [
+      "admin",
+      "maintain",
+      "push",
+      "pull",
+      "triage"
+    ],
+    "git": "remote clone, checkout, commits, non-force pushes and exact readback",
+    "actions": "run metadata, job logs and CI triggers verified",
+    "workflow_permissions": "read; workflow PR approval disabled",
+    "protected_environment": "nur-path-neon-verification",
+    "deployment_rule": "refs/pull/1/merge",
+    "secret_capability": "Repository and environment names and encryption public keys retrieved. No live secret was overwritten to test access.",
+    "repo_secret_names": [
+      "ANTIGRAVITY_RELAY"
+    ]
+  },
+  "protected_secrets": {
+    "NP_NEON_READONLY_PASSWORD": "present and consumed successfully",
+    "NP_NEON_IDENTITY_PASSWORD": "absent",
+    "NP_NEON_MEMBER_PASSWORD": "absent"
+  },
+  "work_mode": "Authenticated Git/gh and REST. No browser, Neon or GitHub app connector exposed. HTTPS via configured proxy works. Direct system resolver did not return GitHub API or Neon DB host records.",
+  "separate_development_chat": "No access transfer tested. Public canonical branch and PR checks are inspectable. Same-repo PR code changes trigger the protected runner under the existing restriction. Secret administration and write access depend on the credentials in that chat.",
+  "neon": {
+    "requested_project": "quiet-pine-36166577",
+    "requested_branch": "br-muddy-star-bbdbtqt0",
+    "database": "neondb",
+    "live_control_plane": "401 from this runtime; no live mutation",
+    "readonly": "TLS 1.3 plus certificate/hostname, role scope, FastAPI 200 and invalid/disabled 503 verified in Actions",
+    "runtime_roles": {
+      "nurpath_identity_login": "ABSENT by live catalog",
+      "nurpath_member_login": "ABSENT by live catalog"
+    },
+    "provisioning": "Operator helper tested using real local PostgreSQL 17.12 and substituted API/secret sink: SQL rollback, distinct SCRAM login and safe repeat passed. Live provisioning blocked."
+  },
+  "managed_auth_tests": {
+    "Registration": "NOT_RUN",
+    "Email OTP delivery": "NOT_RUN",
+    "Email verification": "NOT_RUN",
+    "Login": "NOT_RUN",
+    "Valid managed session retrieval": "NOT_RUN",
+    "External identity mapping": "NOT_RUN",
+    "FastAPI authenticated account endpoint": "NOT_RUN",
+    "Member authorization": "NOT_RUN",
+    "Admin isolation": "NOT_RUN",
+    "Invalid token rejection": "PASS",
+    "Expired session rejection": "NOT_RUN",
+    "Unverified identity rejection": "NOT_RUN",
+    "Disabled account rejection": "NOT_RUN",
+    "Cross-account rejection": "NOT_RUN",
+    "Logout": "NOT_RUN",
+    "Provider session revocation": "NOT_RUN",
+    "Rejection after revocation": "NOT_RUN",
+    "Password reset and invalidation": "NOT_RUN"
+  },
+  "additional_live_tests": {
+    "missing_session": "PASS"
+  },
+  "local_tests": {
+    "python_backend_crypto_db": {
+      "passed": 165,
+      "failed": 0,
+      "skipped": 0,
+      "postgres": "17.12",
+      "python": "3.12.16"
+    },
+    "governance": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    },
+    "flutter": {
+      "sdk": "3.44.0",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "analyzer": "clean"
+    },
+    "openapi": "matches",
+    "pip_check": "PASS"
+  },
+  "security": {
+    "python_audit": "32 exact requirements, 0 known findings after remediation",
+    "gitleaks": "Full fetched branch history through implementation: 9 generic-key matches reviewed, 8 Git hashes, 1 architecture sentence; no confirmed secret in these findings.",
+    "open_findings": [
+      "NP-SEC-F001",
+      "NP-SEC-F002"
+    ]
+  },
+  "ci": [
+    {
+      "id": 46986212913,
+      "url": "https://github.com/tajtanvir1-ctrl/nur-path-platform/actions/runs/46986212913",
+      "event": "pull_request",
+      "source": "9f991912561ee5d10abb25bc99256cf607fe312d",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "postgres": "success",
+        "flutter": "success",
+        "backend": "success",
+        "auth-proof": "success",
+        "ios-simulator": "success"
+      }
+    },
+    {
+      "id": 46986201249,
+      "url": "https://github.com/tajtanvir1-ctrl/nur-path-platform/actions/runs/46986201249",
+      "event": "push",
+      "source": "9f991912561ee5d10abb25bc99256cf607fe312d",
+      "status": "queued",
+      "conclusion": "",
+      "jobs": {
+        "auth-proof": "success",
+        "ios-simulator": "queued",
+        "backend": "success",
+        "postgres": "success",
+        "flutter": "success"
+      }
+    },
+    {
+      "id": 46986212933,
+      "url": "https://github.com/tajtanvir1-ctrl/nur-path-platform/actions/runs/46986212933",
+      "event": "pull_request",
+      "source": "9f991912561ee5d10abb25bc99256cf607fe312d",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": {
+        "network": "success",
+        "account-roles": "failure",
+        "authenticated-readonly": "success"
+      }
+    },
+    {
+      "id": 46985568235,
+      "url": "https://github.com/tajtanvir1-ctrl/nur-path-platform/actions/runs/46985568235",
+      "event": "pull_request",
+      "source": "d4a130745a38b08305e6f79246e0ac35fa0db037",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": {
+        "backend": "success",
+        "auth-proof": "success",
+        "postgres": "success",
+        "ios-simulator": "failure",
+        "flutter": "success"
+      }
+    },
+    {
+      "id": 46985568356,
+      "url": "https://github.com/tajtanvir1-ctrl/nur-path-platform/actions/runs/46985568356",
+      "event": "pull_request",
+      "source": "d4a130745a38b08305e6f79246e0ac35fa0db037",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": {
+        "network": "success",
+        "account-roles": "failure",
+        "authenticated-readonly": "success"
+      }
+    },
+    {
+      "id": 46981275303,
+      "url": "https://github.com/tajtanvir1-ctrl/nur-path-platform/actions/runs/46981275303",
+      "event": "pull_request",
+      "source": "15a7af200fec3f7b13a57f7faa9ca2b8223ca639",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "flutter": "success",
+        "auth-proof": "success",
+        "postgres": "success",
+        "backend": "success"
+      }
+    },
+    {
+      "id": 46981262019,
+      "url": "https://github.com/tajtanvir1-ctrl/nur-path-platform/actions/runs/46981262019",
+      "event": "push",
+      "source": "15a7af200fec3f7b13a57f7faa9ca2b8223ca639",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "auth-proof": "success",
+        "flutter": "success",
+        "backend": "success",
+        "postgres": "success"
+      }
+    },
+    {
+      "id": 46981275154,
+      "url": "https://github.com/tajtanvir1-ctrl/nur-path-platform/actions/runs/46981275154",
+      "event": "pull_request",
+      "source": "15a7af200fec3f7b13a57f7faa9ca2b8223ca639",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "network": "success",
+        "authenticated-readonly": "success"
+      }
+    }
+  ],
+  "phase_a": {
+    "verified_engineering": 5,
+    "total_engineering": 7,
+    "auth": "IN_PROGRESS",
+    "ci": "BACKLOG",
+    "accepted_v1_features": 0,
+    "total_v1_features": 16
+  },
+  "independent_review": "CTO-GATE-01 BLOCKED. PR review on older SHA d31f8b4b970cede0216165ac028aabe481b54153 does not approve this source.",
+  "next_task": "NP-AUTH-001: provision isolated dev runtime roles, rerun failed protected job, then map dedicated verified test identities and exercise live managed sign-in, endpoint, revocation and reset.",
+  "human_dependencies": [
+    "Project-scoped Neon admin access injected in a trusted operator runtime with direct TLS and authenticated gh environment-secret permissions. Work Mode Neon CLI requires loopback browser on same machine.",
+    "Authorized development test mailbox with secure inbox access for OTP and reset; separate test principals for isolation.",
+    "Independent CTO reviewer once acceptance criteria are met."
+  ],
+  "routing": "Used the repository-documented TEACE V3, AUTOGOD, Principal V2 and ECC specialist fallback. Full original definitions were unavailable. No delegated or independent review claimed.",
+  "secondary_runs": [
+    {
+      "id": 46985559198,
+      "url": "https://github.com/tajtanvir1-ctrl/nur-path-platform/actions/runs/46985559198",
+      "status": "cancelled",
+      "reason": "Superseded duplicate push run; Android passed and obsolete iOS job was queued."
+    }
+  ],
+  "native_builds": {
+    "android_debug_apk": "success",
+    "ios_simulator": "success",
+    "device_launch": "NOT_RUN",
+    "release_signing": "NOT_RUN"
+  },
+  "ci_test_counts": {
+    "basis": "Foundation workflows on verified source, validated from local matching suites and CI job logs where available",
+    "backend": 87,
+    "governance": 23,
+    "postgres_database_and_configuration": 52,
+    "crypto": 26,
+    "flutter_source": 14,
+    "flutter_native_staging": 14
+  },
+  "resolved_blockers": [
+    "Recovered and verified V0.28 source and CI",
+    "Authenticated Git and REST from Work Mode",
+    "Protected read-only database and live negative managed-session verification",
+    "Development ASGI and mobile account integration entry points",
+    "Local PostgreSQL regression with zero skipped tests",
+    "Pinned Flutter analyzer and widget tests",
+    "Python dependency advisory remediation"
+  ],
+  "remaining_blockers": [
+    "Neon control-plane credential unavailable to Work Mode",
+    "Two runtime logins and associated secrets absent",
+    "No authorized mailbox with OTP and reset inbox access",
+    "Live successful, expired and revoked provider sessions and end-to-end user isolation unverified",
+    "Separate chat capabilities unverified",
+    "Independent gate acceptance outstanding"
+  ]
+}

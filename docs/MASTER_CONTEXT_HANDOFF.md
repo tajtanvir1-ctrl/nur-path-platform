@@ -1,3 +1,7 @@
+# Nur Path V0.30 — development authentication handoff
+
+V0.30 — NP-WORK-BLOCKER-RESOLUTION-001. Verified source 9f991912561ee5d10abb25bc99256cf607fe312d. Foundation 46986212913 passed all five jobs, including Android debug APK and iOS simulator compilation. Protected Neon 46986212933 passed network and authenticated-readonly; account-roles failed. The live catalog reports both runtime logins absent and neither corresponding secret exists. See WORK_BLOCKER_RESOLUTION_REPORT.md and WORK_BLOCKER_RESOLUTION_REPORT.json. Next dependency-ready work is NP-AUTH-001 live role provisioning and controlled managed-session acceptance. No production or independent approval.
+
 # V0.29 development integration candidate. V0.28 exact-source CI completed. See docs/handoffs/2026-12-03-NP-AUTH-001-V0.29.md. NP-AUTH-001 IN_PROGRESS, CI-001 BACKLOG, independent Gate 01 BLOCKED.
 
 # Nur Path V0.28 — managed-session account isolation regression candidate

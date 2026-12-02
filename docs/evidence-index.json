@@ -1006,6 +1006,21 @@
       "local": "Python 3.12 / disposable PostgreSQL 17.12: 165 passed, zero skipped; 23 governance passed. Dart static analysis clean.",
       "scope": "Explicit development ASGI factory, protected role verification, operator provisioning, opt-in mobile login/account/logout candidate and native build checks.",
       "status": "LIVE_ACCEPTANCE_PENDING"
+    },
+    {
+      "id": "NP-EV-WORK-BLOCKER-030",
+      "task": "NP-AUTH-001",
+      "source": "9f991912561ee5d10abb25bc99256cf607fe312d",
+      "status": "PARTIALLY_RESOLVED",
+      "foundation_run": 46986212913,
+      "neon_run": 46986212933,
+      "native_builds": {
+        "android_debug_apk": "success",
+        "ios_simulator": "success",
+        "device_launch": "NOT_RUN",
+        "release_signing": "NOT_RUN"
+      },
+      "report": "docs/WORK_BLOCKER_RESOLUTION_REPORT.json"
     }
   ]
 }
