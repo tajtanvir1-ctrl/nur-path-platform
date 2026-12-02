@@ -993,6 +993,19 @@
       "scope": "Extend disposable real PostgreSQL HTTP isolation regression with managed session MockTransport, server roles, invalid/expired/revoked fixtures and cross-account checks",
       "status": "CI_PENDING_AT_SUBMISSION",
       "limits": "No positive live provider session, no secret administration, no live DB role provisioning or mobile acceptance. Browser context unavailable; no local test claimed."
+    },
+    {
+      "id": "NP-EV-AUTH001-WORK-029",
+      "task": "NP-AUTH-001",
+      "baseline": "15a7af200fec3f7b13a57f7faa9ca2b8223ca639",
+      "baseline_runs": [
+        46981275303,
+        46981262019,
+        46981275154
+      ],
+      "local": "Python 3.12 / disposable PostgreSQL 17.12: 165 passed, zero skipped; 23 governance passed. Dart static analysis clean.",
+      "scope": "Explicit development ASGI factory, protected role verification, operator provisioning, opt-in mobile login/account/logout candidate and native build checks.",
+      "status": "LIVE_ACCEPTANCE_PENDING"
     }
   ]
 }

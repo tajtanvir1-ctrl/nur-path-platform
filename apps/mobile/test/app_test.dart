@@ -1,8 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nur_path/main.dart';
+import 'package:nur_path/development_account.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
+  for (final language in NurPathApp.supportedLocales) {
+    testWidgets('development credentials form ${language.languageCode}', (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        locale: language,
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        supportedLocales: NurPathApp.supportedLocales,
+        home: Scaffold(body: DevelopmentAccount(apiOrigin: Uri.https('fixture.invalid'))),
+      ));
+      await tester.pumpAndSettle();
+      final fields = tester.widgetList<TextField>(find.byType(TextField)).toList();
+      expect(fields, hasLength(2));
+      expect(fields.last.obscureText, isTrue);
+      expect(Directionality.of(tester.element(find.byType(DevelopmentAccount))),
+          ['ar', 'ur'].contains(language.languageCode) ? TextDirection.rtl : TextDirection.ltr);
+    });
+  }
+
   testWidgets('foundation shows five destinations and navigates', (tester) async {
     await tester.pumpWidget(const NurPathApp(locale: Locale('en')));
     await tester.pumpAndSettle();

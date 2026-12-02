@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'development_account.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() => runApp(const NurPathApp());
@@ -108,10 +109,16 @@ class _FoundationShellState extends State<_FoundationShell> {
     final largeText = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
     final rail = size.width >= NurPathTokens.railBreakpoint &&
         size.height >= 600 && !largeText;
-    final content = _PreviewPanel(
+    const origin = String.fromEnvironment('NP_DEV_ACCOUNT_API_ORIGIN');
+    final api = Uri.tryParse(origin);
+    final enableAccount = api != null && api.scheme == 'https' && api.host.isNotEmpty &&
+        api.userInfo.isEmpty && !api.hasQuery && !api.hasFragment && (api.path == '' || api.path == '/');
+    final preview = _PreviewPanel(
       title: labels[_selected], message: _preview[language] ?? _preview['en']!,
       icon: _icons[_selected], destinationId: _ids[_selected],
     );
+    final content = enableAccount ? IndexedStack(index: _selected == 4 ? 1 : 0,
+        children: [preview, DevelopmentAccount(apiOrigin: api)]) : preview;
     return Scaffold(
       appBar: AppBar(title: Text(_brand[language] ?? _brand['en']!)),
       body: SafeArea(

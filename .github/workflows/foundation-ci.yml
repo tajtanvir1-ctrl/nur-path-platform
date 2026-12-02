@@ -81,7 +81,7 @@ jobs:
           fi
           cp apps/mobile/pubspec.yaml "$stage/pubspec.yaml"
           cp apps/mobile/pubspec.lock "$stage/pubspec.lock"
-          cp apps/mobile/lib/main.dart "$stage/lib/main.dart"
+          cp -R apps/mobile/lib/. "$stage/lib/"
           cp apps/mobile/test/app_test.dart "$stage/test/widget_test.dart"
           cmp apps/mobile/lib/main.dart "$stage/lib/main.dart"
           test -d "$stage/android" && test -d "$stage/ios"
@@ -89,6 +89,11 @@ jobs:
           test -f "$stage/android/app/src/main/AndroidManifest.xml"
           (cd "$stage" && flutter pub get && flutter analyze && flutter test)
           cmp apps/mobile/pubspec.lock "$stage/pubspec.lock"
+      - name: Compile unsigned-for-release Android development APK
+        working-directory: ${{ runner.temp }}/nur_path_native
+        run: |
+          flutter build apk --debug
+          test -s build/app/outputs/flutter-apk/app-debug.apk
       - name: Publish generated scaffold for source review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -157,3 +162,26 @@ jobs:
         working-directory: backend
         run: |
           PYTHONPATH=. ../.venv-auth/bin/python -m pytest -q -ra -p no:cacheprovider auth_tests
+  ios-simulator:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: flutter/flutter
+          ref: 559ffa3f75e7402d65a8def9c28389a9b2e6fe42
+          path: .toolchain/flutter
+          persist-credentials: false
+      - name: Compile development app for the iOS simulator
+        run: |
+          export PATH="$GITHUB_WORKSPACE/.toolchain/flutter/bin:$PATH"
+          stage="$RUNNER_TEMP/nur_path_ios"
+          flutter create --platforms=ios --org com.solvegrid --project-name nur_path --no-pub "$stage"
+          cp apps/mobile/pubspec.yaml apps/mobile/pubspec.lock "$stage/"
+          cp -R apps/mobile/lib/. "$stage/lib/"
+          (cd "$stage" && flutter pub get --enforce-lockfile && flutter build ios --simulator --debug --no-pub)
+          cmp apps/mobile/pubspec.lock "$stage/pubspec.lock"
+          test -d "$stage/build/ios/iphonesimulator/Runner.app"

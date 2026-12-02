@@ -1,3 +1,5 @@
+# V0.29 development integration candidate. V0.28 exact-source CI completed. See docs/handoffs/2026-12-03-NP-AUTH-001-V0.29.md. NP-AUTH-001 IN_PROGRESS, CI-001 BACKLOG, independent Gate 01 BLOCKED.
+
 # Nur Path V0.28 — managed-session account isolation regression candidate
 
 2026-12-03 Asia/Dhaka. Remote baseline 856d4397f80abb3c4fa5901edc274b4a7ce5aa6c (V0.27). Founder requests full app launch readiness via existing stepwise workflow. Direct remote head comparison identical; Foundation run 46378068551 all 4 jobs PASS (87 backend, 48 PostgreSQL/configuration, 26 crypto, 23 governance, both Flutter analyzers clean). Neon run 46378068724 both jobs PASS (client TLS, readiness 200, negative managed session probe). NP-DB-001 and NP-UI-001 scoped VERIFIED; do not restart them. AUTH-001 IN_PROGRESS, CI-001 BACKLOG, Gate 01 BLOCKED. 5/7 engineering tasks, 5/46 launch tasks, 0/16 accepted product features.
