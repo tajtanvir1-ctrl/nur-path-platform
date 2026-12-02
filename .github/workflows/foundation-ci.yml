@@ -172,12 +172,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: flutter/flutter
-          ref: 559ffa3f75e7402d65a8def9c28389a9b2e6fe42
+          ref: refs/tags/3.44.0
+          fetch-depth: 1
+          fetch-tags: true
           path: .toolchain/flutter
           persist-credentials: false
       - name: Compile development app for the iOS simulator
         run: |
           export PATH="$GITHUB_WORKSPACE/.toolchain/flutter/bin:$PATH"
+          test "$(git -C .toolchain/flutter rev-parse HEAD)" = 559ffa3f75e7402d65a8def9c28389a9b2e6fe42
           stage="$RUNNER_TEMP/nur_path_ios"
           flutter create --platforms=ios --org com.solvegrid --project-name nur_path --no-pub "$stage"
           cp apps/mobile/pubspec.yaml apps/mobile/pubspec.lock "$stage/"

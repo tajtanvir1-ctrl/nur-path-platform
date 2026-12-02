@@ -45,3 +45,5 @@
 V0.27: account runtime cleanup failure now preserves sanitized error and attempts all engines. Local runtime 15 PASS, backend 87 PASS, governance 23 PASS; OpenAPI and pip check PASS. Windows/Python 3.12 only; remote CI/live Auth pending. See handoffs/2026-11-30-NP-AUTH-001-V0.27.md. AUTH remains IN_PROGRESS; no gate promoted.
 
 V0.29 development integration candidate. V0.28 exact-source CI completed. See docs/handoffs/2026-12-03-NP-AUTH-001-V0.29.md. NP-AUTH-001 IN_PROGRESS, CI-001 BACKLOG, independent Gate 01 BLOCKED.
+
+V0.29 remediation: independent read-only catalog query confirmed both required logins absent. Corrected the protected probe's Python import path; macOS checkout now retains the release tag and checks its immutable SHA. Backend pins updated after the scoped advisory scan; authoritative OpenAPI snapshot still matches.
