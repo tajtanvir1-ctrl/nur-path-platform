@@ -969,6 +969,30 @@
       },
       "status": "LOCAL_VERIFIED_REMOTE_PENDING",
       "limits": "Windows Python 3.12.10; no live Auth, PostgreSQL or pinned Linux CI claim"
+    },
+    {
+      "id": "NP-EV-AUTH001-MANAGED-INTEGRATION-011",
+      "task": "NP-AUTH-001",
+      "baseline": "856d4397f80abb3c4fa5901edc274b4a7ce5aa6c",
+      "prior_ci": {
+        "foundation_run": 46378068551,
+        "neon_run": 46378068724,
+        "backend": 87,
+        "postgres_and_runtime": 48,
+        "crypto": 26,
+        "governance": 23,
+        "all_six_jobs": "PASS",
+        "readiness": 200
+      },
+      "cloud_readonly_audit": {
+        "branch": "nur-path-dev",
+        "identity_login_present": false,
+        "member_login_present": false,
+        "managed_auth": "Better Auth email OTP required"
+      },
+      "scope": "Extend disposable real PostgreSQL HTTP isolation regression with managed session MockTransport, server roles, invalid/expired/revoked fixtures and cross-account checks",
+      "status": "CI_PENDING_AT_SUBMISSION",
+      "limits": "No positive live provider session, no secret administration, no live DB role provisioning or mobile acceptance. Browser context unavailable; no local test claimed."
     }
   ]
 }

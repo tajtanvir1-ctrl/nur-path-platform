@@ -1,7 +1,8 @@
-"""Real disposable PostgreSQL + FastAPI + synthetic signed tokens.
+"""Disposable PostgreSQL + FastAPI with synthetic JWT and managed session fixtures.
 
-The session-purpose callback is a test fixture, not Neon provider verification.
+Neither the JWT callback nor the mock managed HTTP transport is live provider proof.
 """
+from datetime import datetime, timedelta, timezone
 import os
 import secrets
 import sys
@@ -9,6 +10,7 @@ from pathlib import Path
 from time import time
 from uuid import uuid4
 
+import httpx
 import jwt
 import pytest
 from alembic import command
@@ -27,9 +29,10 @@ from app.auth_boundary import AccessDenied
 from app.jwt_boundary_adapter import JwtBoundaryAdapter
 from app.jwt_verifier import JwtProof
 from app.main import app
+from app.neon_session import NeonSessionVerifier
 
 PATH = '/api/v1/account/me'
-ISSUER = 'https://integration.invalid'
+ISSUER = 'https://ep-fixture.neonauth.c-15.us-east-1.aws.neon.tech/neondb/auth'
 AUDIENCE = 'nurpath-integration'
 
 
@@ -103,6 +106,8 @@ def test_real_http_database_account_isolation(environment, monkeypatch):
         sessions.remove(str(a))
         assert request(token(a)).status_code == 401
 
+    _verify_managed_session_http(store, a, b, disabled, monkeypatch)
+
     # Independent login credentials cannot switch into the other group or
     # read its protected tables; owner credentials are not valid runtime input.
     for engine, forbidden in zip(engines, ('nurpath_member_scope','nurpath_identity_reader')):
@@ -113,3 +118,64 @@ def test_real_http_database_account_isolation(environment, monkeypatch):
         DatabaseAccountStore(owner, engines[1]).resolve(ISSUER,str(b))
     with pytest.raises(AccessDenied):
         DatabaseAccountStore(engines[1], engines[0]).resolve(ISSUER,str(b))
+
+
+def _verify_managed_session_http(store, a, b, disabled, monkeypatch):
+    """Exercise real database roles/RLS through the managed session adapter.
+
+    Reuse the same disposable database fixture; no cloud requests or credentials.
+    """
+    unknown = uuid4()
+    revoked = set()
+    calls = []
+    subjects = {'fixture-a': a, 'fixture-b': b,
+                'fixture-disabled': disabled, 'fixture-unknown': unknown,
+                'fixture-unverified': a, 'fixture-expired': a,
+                'fixture-mismatch': a, 'fixture-banned': a}
+
+    def handle(request):
+        assert request.url.path == '/neondb/auth/get-session'
+        assert request.url.params['disableCookieCache'] == 'true'
+        assert 'cookie' not in request.headers
+        token = request.headers['authorization'].removeprefix('Bearer ')
+        calls.append(token)
+        if token in revoked or token not in subjects:
+            return httpx.Response(200, json=None)
+        subject = str(subjects[token])
+        expiry = datetime.now(timezone.utc) + timedelta(
+            seconds=-60 if token == 'fixture-expired' else 120)
+        return httpx.Response(200, json={
+            'user': {'id': subject, 'emailVerified': token != 'fixture-unverified',
+                     'role': 'admin', 'banned': token == 'fixture-banned'},
+            'session': {'id': 'fixture-session',
+                        'userId': str(b) if token == 'fixture-mismatch' else subject,
+                        'expiresAt': expiry.isoformat()},
+        }, headers={'Set-Cookie': 'fixture=must-not-reuse'})
+
+    verifier = NeonSessionVerifier(ISSUER, expected_base_url=ISSUER,
+                                   transport=httpx.MockTransport(handle))
+    monkeypatch.setattr(app.state, 'account_service',
+                        AccountService(verifier, store, store.read_locale), raising=False)
+    with TestClient(app) as client:
+        def request(token):
+            return client.get(PATH + '?principal_id=' + str(b) + '&role=admin',
+                              headers={'Authorization': 'Bearer ' + token})
+        assert client.get(PATH).status_code == 401
+        assert calls == []
+        member = request('fixture-a')
+        assert member.status_code == 200
+        assert member.json() == {'id': str(a), 'roles': ['member'], 'locale': 'bn'}
+        assert member.headers['cache-control'] == 'no-store'
+        admin = request('fixture-b')
+        assert admin.status_code == 200
+        assert admin.json() == {'id': str(b), 'roles': ['admin'], 'locale': 'en'}
+        for token in ('fixture-disabled', 'fixture-unknown', 'fixture-unverified',
+                      'fixture-expired', 'fixture-mismatch', 'fixture-banned', 'fixture-invalid'):
+            response = request(token)
+            assert response.status_code == 401
+            assert response.json() == {'detail': 'authentication rejected'}
+            assert response.headers['cache-control'] == 'no-store'
+        revoked.add('fixture-a')
+        assert request('fixture-a').status_code == 401
+        assert calls.count('fixture-a') == 2
+        assert request('fixture-b').status_code == 200

@@ -38,3 +38,5 @@ V0.20: JWT candidate clean CI Run 46245119830 four jobs PASS, 26 crypto tests an
 
 
 V0.27: account runtime cleanup failure now preserves sanitized error and attempts all engines. Local runtime 15 PASS, backend 87 PASS, governance 23 PASS; OpenAPI and pip check PASS. Windows/Python 3.12 only; remote CI/live Auth pending. See handoffs/2026-11-30-NP-AUTH-001-V0.27.md. AUTH remains IN_PROGRESS; no gate promoted.
+
+V0.28 (2026-12-03): V0.27 exact-source Foundation and Neon all six jobs PASS; 87 backend, 48 PostgreSQL/configuration, 26 crypto, 23 governance. AUTH-001 IN_PROGRESS; candidate managed-session HTTP + disposable PostgreSQL isolation regression submitted; CI pending. Direct Neon catalog confirms missing distinct runtime logins. Browser/secret administration still unavailable here. Positive/revoked provider session, runtime roles/secure injection, mobile integration and acceptance remain pending. No gate or feature promoted.
