@@ -64,7 +64,9 @@ def provision():
     kwargs = conninfo_to_dict(uri)
     if kwargs.get('dbname') != 'neondb' or kwargs.get('user') != owner:
         raise ValueError('unexpected database')
-    github(['api', f'repos/{REPO}/environments/{ENVIRONMENT}/secrets/public-key'])
+    prestaged = os.environ.get('NP_PROVISION_PRESTAGED') == '1'
+    if not prestaged:
+        github(['api', f'repos/{REPO}/environments/{ENVIRONMENT}/secrets/public-key'])
     with psycopg.connect(host=HOST, dbname='neondb', user=owner, password=kwargs['password'],
                          sslmode='verify-full', sslrootcert='system', connect_timeout=10) as conn:
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('nurpath.development.account_roles'))")
@@ -79,7 +81,9 @@ def provision():
             if conn.execute('SELECT 1 FROM pg_roles WHERE rolname=%s', (login,)).fetchone():
                 print(login, 'already exists; retained for protected verification')
                 continue
-            password = secrets.token_urlsafe(48)
+            password = os.environ.get(secret, '') if prestaged else secrets.token_urlsafe(48)
+            if len(password) < 48:
+                raise ValueError('protected credential missing')
             verifier = conn.pgconn.encrypt_password(password.encode(), login.encode(), b'scram-sha-256')
             conn.execute(sql.SQL('CREATE ROLE {} LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS '
                                  'NOCREATEROLE NOCREATEDB NOREPLICATION PASSWORD {}').format(
@@ -89,7 +93,7 @@ def provision():
             changes.append((secret, password))
         # On a secret-store failure SQL rolls back. An already-staged password is
         # inert and a retry replaces it only while its login is absent.
-        for secret, password in changes:
+        for secret, password in ([] if prestaged else changes):
             github(['secret', 'set', secret, '--repo', REPO, '--env', ENVIRONMENT], password)
     print('Development provisioning transaction completed; run protected connection verification.')
 

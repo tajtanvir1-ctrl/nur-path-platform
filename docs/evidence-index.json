@@ -1021,6 +1021,18 @@
         "release_signing": "NOT_RUN"
       },
       "report": "docs/WORK_BLOCKER_RESOLUTION_REPORT.json"
+    },
+    {
+      "id": "NP-EV-AUTH001-PROVISION-031",
+      "task": "NP-AUTH-001",
+      "status": "PROTECTED_CI_PENDING",
+      "baseline": "4c7af05868de639ddffea57d44ced91113f4d0ab",
+      "secret_names": [
+        "NEON_API_KEY",
+        "NP_NEON_IDENTITY_PASSWORD",
+        "NP_NEON_MEMBER_PASSWORD"
+      ],
+      "local": "syntax and 23 governance tests"
     }
   ]
 }

@@ -153,6 +153,14 @@ jobs:
           python -m venv .venv-db
           .venv-db/bin/python -m pip install --only-binary=:all: --no-deps -r backend/requirements-linux-py313.lock -r backend/requirements-db-linux-py313.lock
           .venv-db/bin/python -m pip check
+      - name: Provision missing isolated development logins
+        env:
+          SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NP_PROVISION_PRESTAGED: '1'
+          NP_NEON_IDENTITY_PASSWORD: ${{ secrets.NP_NEON_IDENTITY_PASSWORD }}
+          NP_NEON_MEMBER_PASSWORD: ${{ secrets.NP_NEON_MEMBER_PASSWORD }}
+        run: .venv-db/bin/python scripts/provision_development_account_roles.py
       - name: Inspect runtime role presence on the development database
         env:
           SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
