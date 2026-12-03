@@ -1,3 +1,5 @@
+V0.32 live runtime roles VERIFIED on source 3c38d0f0fc833dd372df043e16b4cd3631db27ae. Protected Neon run 47184143818 all three jobs PASS. Exact project/child/endpoint checked, two isolated logins provisioned with protected prestaged credentials. Authenticated identity/member role membership, privileged-role exclusion, ownership, forced RLS and default visibility PASS. verify-full TLS 1.3, readiness 200 and invalid/disabled 503 PASS. Prehashed password assignment failed with XX000; managed password assignment over verified TLS succeeded. NP-AUTH-001 remains IN_PROGRESS pending real managed positive session, OTP and revocation acceptance. No CTO gate promotion.
+
 V0.31 protected provisioning candidate. GitHub CLI authentication recovered using resumable device flow. Protected NEON_API_KEY metadata verified. Separate generated runtime passwords staged directly into protected Environment storage. Provision helper now supports prestaged passwords with read-only GitHub runner permissions. Live runner verification pending; AUTH-001 remains IN_PROGRESS.
 
 # Nur Path V0.30 — development authentication handoff

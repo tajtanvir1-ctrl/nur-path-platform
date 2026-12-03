@@ -51,8 +51,9 @@
   },
   "protected_secrets": {
     "NP_NEON_READONLY_PASSWORD": "present and consumed successfully",
-    "NP_NEON_IDENTITY_PASSWORD": "absent",
-    "NP_NEON_MEMBER_PASSWORD": "absent"
+    "NP_NEON_IDENTITY_PASSWORD": "present; authenticated role verified",
+    "NP_NEON_MEMBER_PASSWORD": "present; authenticated role verified",
+    "NEON_API_KEY": "present and consumed by protected runner"
   },
   "work_mode": "Authenticated Git/gh and REST. No browser, Neon or GitHub app connector exposed. HTTPS via configured proxy works. Direct system resolver did not return GitHub API or Neon DB host records.",
   "separate_development_chat": "No access transfer tested. Public canonical branch and PR checks are inspectable. Same-repo PR code changes trigger the protected runner under the existing restriction. Secret administration and write access depend on the credentials in that chat.",
@@ -60,13 +61,13 @@
     "requested_project": "quiet-pine-36166577",
     "requested_branch": "br-muddy-star-bbdbtqt0",
     "database": "neondb",
-    "live_control_plane": "401 from this runtime; no live mutation",
+    "live_control_plane": "Protected runner authenticated, exact project/child/endpoint identity verified, roles provisioned",
     "readonly": "TLS 1.3 plus certificate/hostname, role scope, FastAPI 200 and invalid/disabled 503 verified in Actions",
     "runtime_roles": {
-      "nurpath_identity_login": "ABSENT by live catalog",
-      "nurpath_member_login": "ABSENT by live catalog"
+      "nurpath_identity_login": "PRESENT; authenticated and scope verified",
+      "nurpath_member_login": "PRESENT; authenticated and scope verified"
     },
-    "provisioning": "Operator helper tested using real local PostgreSQL 17.12 and substituted API/secret sink: SQL rollback, distinct SCRAM login and safe repeat passed. Live provisioning blocked."
+    "provisioning": "PASS run 47184143818 using managed password assignment over verified TLS"
   },
   "managed_auth_tests": {
     "Registration": "NOT_RUN",
@@ -244,9 +245,8 @@
     "total_v1_features": 16
   },
   "independent_review": "CTO-GATE-01 BLOCKED. PR review on older SHA d31f8b4b970cede0216165ac028aabe481b54153 does not approve this source.",
-  "next_task": "NP-AUTH-001: provision isolated dev runtime roles, rerun failed protected job, then map dedicated verified test identities and exercise live managed sign-in, endpoint, revocation and reset.",
+  "next_task": "NP-AUTH-001 managed test identity registration, OTP and positive/revoked session verification",
   "human_dependencies": [
-    "Project-scoped Neon admin access injected in a trusted operator runtime with direct TLS and authenticated gh environment-secret permissions. Work Mode Neon CLI requires loopback browser on same machine.",
     "Authorized development test mailbox with secure inbox access for OTP and reset; separate test principals for isolation.",
     "Independent CTO reviewer once acceptance criteria are met."
   ],
@@ -284,11 +284,16 @@
     "Python dependency advisory remediation"
   ],
   "remaining_blockers": [
-    "Neon control-plane credential unavailable to Work Mode",
-    "Two runtime logins and associated secrets absent",
     "No authorized mailbox with OTP and reset inbox access",
     "Live successful, expired and revoked provider sessions and end-to-end user isolation unverified",
     "Separate chat capabilities unverified",
     "Independent gate acceptance outstanding"
-  ]
+  ],
+  "latest_increment": {
+    "version": "V0.32",
+    "source_sha": "3c38d0f0fc833dd372df043e16b4cd3631db27ae",
+    "run_id": 47184143818,
+    "status": "LIVE_RUNTIME_ROLES_VERIFIED",
+    "next_task": "NP-AUTH-001 managed test identity registration, OTP and positive/revoked session verification"
+  }
 }

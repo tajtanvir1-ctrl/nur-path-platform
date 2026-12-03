@@ -1033,6 +1033,25 @@
         "NP_NEON_MEMBER_PASSWORD"
       ],
       "local": "syntax and 23 governance tests"
+    },
+    {
+      "id": "NP-EV-AUTH001-LIVE-ROLES-032",
+      "task": "NP-AUTH-001",
+      "status": "VERIFIED_SCOPED",
+      "source": "3c38d0f0fc833dd372df043e16b4cd3631db27ae",
+      "run": 47184143818,
+      "url": "https://github.com/tajtanvir1-ctrl/nur-path-platform/actions/runs/47184143818",
+      "checks": [
+        "both logins present",
+        "authenticated separate connections",
+        "least privilege and role separation",
+        "no schema/table ownership",
+        "forced RLS",
+        "default-deny preference visibility",
+        "TLS verify-full",
+        "readiness 200/503"
+      ],
+      "limits": "Positive managed session, cross-account live principals and revocation remain pending"
     }
   ]
 }

@@ -1,3 +1,9 @@
+# V0.32 current verification update
+
+V0.32 live runtime roles VERIFIED on source 3c38d0f0fc833dd372df043e16b4cd3631db27ae. Protected Neon run 47184143818 all three jobs PASS. Exact project/child/endpoint checked, two isolated logins provisioned with protected prestaged credentials. Authenticated identity/member role membership, privileged-role exclusion, ownership, forced RLS and default visibility PASS. verify-full TLS 1.3, readiness 200 and invalid/disabled 503 PASS. Prehashed password assignment failed with XX000; managed password assignment over verified TLS succeeded. NP-AUTH-001 remains IN_PROGRESS pending real managed positive session, OTP and revocation acceptance. No CTO gate promotion.
+
+NEON_API_KEY and both runtime passwords are present in the protected environment and were consumed successfully. The historical V0.30 assessment below records the previous state. Live OTP and session acceptance remain open.
+
 # NUR PATH — Work blocker resolution final report
 
 **PARTIALLY RESOLVED** · NP-WORK-BLOCKER-RESOLUTION-001 · Phase A remains at 5 of 7 engineering tasks. Implementation and CI are bound to [9f991912561ee5d10abb25bc99256cf607fe312d](https://github.com/tajtanvir1-ctrl/nur-path-platform/commit/9f991912561ee5d10abb25bc99256cf607fe312d) on `feat/NP-CORE-001-foundation`. The final documentation commit can be identified from this file's history.
