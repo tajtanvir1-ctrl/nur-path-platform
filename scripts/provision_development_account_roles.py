@@ -10,6 +10,7 @@ import secrets
 import subprocess
 import sys
 from urllib.parse import urlencode, urlsplit
+from urllib.error import HTTPError
 from urllib.request import build_opener, Request, HTTPRedirectHandler
 
 import psycopg
@@ -47,7 +48,9 @@ def github(args, value=None):
 
 
 def provision():
+    print('Checking approved project metadata')
     project = neon('')['project']
+    print('Checking approved development branch')
     branch = neon('/branches/' + BRANCH)['branch']
     endpoints = neon('/endpoints')['endpoints']
     if (project['id'] != PROJECT or branch['id'] != BRANCH or branch['name'] != 'nur-path-dev'
@@ -55,8 +58,10 @@ def provision():
             or branch['default'] or branch['protected'] or not any(e['branch_id'] == BRANCH and e['host'] == HOST
             and e['type'] == 'read_write' for e in endpoints)):
         raise ValueError('unexpected target')
+    print('Target identity confirmed')
     databases = neon('/branches/' + BRANCH + '/databases')['databases']
     owner = next(d['owner_name'] for d in databases if d['name'] == 'neondb')
+    print('Resolving isolated SQL connection')
     uri = neon('/connection_uri', dict(branch_id=BRANCH, database_name='neondb',
                                         role_name=owner, pooled='false'))['uri']
     if urlsplit(uri).hostname != HOST:
@@ -67,6 +72,7 @@ def provision():
     prestaged = os.environ.get('NP_PROVISION_PRESTAGED') == '1'
     if not prestaged:
         github(['api', f'repos/{REPO}/environments/{ENVIRONMENT}/secrets/public-key'])
+    print('Opening verified TLS provisioning transaction')
     with psycopg.connect(host=HOST, dbname='neondb', user=owner, password=kwargs['password'],
                          sslmode='verify-full', sslrootcert='system', connect_timeout=10) as conn:
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('nurpath.development.account_roles'))")
@@ -101,5 +107,8 @@ def provision():
 if __name__ == '__main__':
     try:
         provision()
-    except Exception:
+    except HTTPError as error:
+        sys.exit('BLOCKED: Neon API HTTP ' + str(error.code))
+    except Exception as error:
+        print('Failure category:', type(error).__name__)
         sys.exit('BLOCKED: development target, credentials, SQL or secret-store precondition failed')
