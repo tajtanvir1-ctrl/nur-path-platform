@@ -100,6 +100,11 @@ def provision():
             conn.execute(sql.SQL('GRANT {} TO {} WITH ADMIN FALSE, INHERIT FALSE, SET TRUE').format(
                 sql.Identifier(group), sql.Identifier(login)))
             changes.append((secret, password))
+            if prestaged:
+                # Neon password synchronization processes one role per transaction.
+                # Both passwords are already protected; repeat retains prior roles.
+                conn.commit()
+                conn.execute("SELECT pg_advisory_xact_lock(hashtext('nurpath.development.account_roles'))")
         # On a secret-store failure SQL rolls back. An already-staged password is
         # inert and a retry replaces it only while its login is absent.
         for secret, password in ([] if prestaged else changes):
