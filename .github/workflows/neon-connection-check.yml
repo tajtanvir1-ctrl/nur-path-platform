@@ -2,7 +2,7 @@ name: Neon development connection verification
 on:
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/neon-connection-check.yml', 'backend/app/database_probe.py', 'backend/app/database_config.py', 'backend/app/readiness.py', 'backend/app/main.py', 'backend/app/neon_session.py', 'backend/tests/test_neon_session.py', 'backend/tests/test_readiness.py', 'packages/api-contracts/openapi.json', 'backend/requirements*', 'scripts/check_runtime_database.py', 'scripts/check_account_roles.py', 'backend/app/account_runtime.py', 'backend/app/account_store.py']
+    paths: ['.github/workflows/neon-connection-check.yml', 'backend/app/database_probe.py', 'backend/app/database_config.py', 'backend/app/readiness.py', 'backend/app/main.py', 'backend/app/neon_session.py', 'backend/tests/test_neon_session.py', 'backend/tests/test_readiness.py', 'packages/api-contracts/openapi.json', 'backend/requirements*', 'scripts/check_runtime_database.py', 'scripts/check_account_roles.py', 'scripts/provision_development_account_roles.py', 'backend/app/account_runtime.py', 'backend/app/account_store.py']
 permissions:
   contents: read
 concurrency:
