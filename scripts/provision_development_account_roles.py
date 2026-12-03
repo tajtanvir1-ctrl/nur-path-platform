@@ -75,9 +75,11 @@ def provision():
     print('Opening verified TLS provisioning transaction')
     with psycopg.connect(host=HOST, dbname='neondb', user=owner, password=kwargs['password'],
                          sslmode='verify-full', sslrootcert='system', connect_timeout=10) as conn:
+        print("TLS transaction connected")
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('nurpath.development.account_roles'))")
         if conn.execute('SELECT current_database(), session_user').fetchone() != ('neondb', owner):
             raise ValueError('unexpected SQL target')
+        print("Target SQL identity and transaction lock confirmed")
         changes = []
         for login, group, secret in ROLES:
             group_flags = conn.execute("""SELECT rolcanlogin, rolsuper, rolbypassrls, rolcreaterole,
@@ -90,6 +92,7 @@ def provision():
             password = os.environ.get(secret, '') if prestaged else secrets.token_urlsafe(48)
             if len(password) < 48:
                 raise ValueError('protected credential missing')
+            print("Preparing isolated login", login)
             verifier = conn.pgconn.encrypt_password(password.encode(), login.encode(), b'scram-sha-256')
             conn.execute(sql.SQL('CREATE ROLE {} LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS '
                                  'NOCREATEROLE NOCREATEDB NOREPLICATION PASSWORD {}').format(
@@ -110,5 +113,8 @@ if __name__ == '__main__':
     except HTTPError as error:
         sys.exit('BLOCKED: Neon API HTTP ' + str(error.code))
     except Exception as error:
-        print('Failure category:', type(error).__name__)
+        print('Failure category:', type(error).__name__, 'SQLSTATE:', getattr(error, 'sqlstate', None))
+        for marker in ('permission denied', 'unsupported', 'password', 'sslrootcert', 'root certificate', 'certificate verify failed'):
+            if marker in str(error).lower():
+                print('Diagnostic category:', marker)
         sys.exit('BLOCKED: development target, credentials, SQL or secret-store precondition failed')
