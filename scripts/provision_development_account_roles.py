@@ -93,10 +93,9 @@ def provision():
             if len(password) < 48:
                 raise ValueError('protected credential missing')
             print("Preparing isolated login", login)
-            verifier = conn.pgconn.encrypt_password(password.encode(), login.encode(), b'scram-sha-256')
             conn.execute(sql.SQL('CREATE ROLE {} LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS '
                                  'NOCREATEROLE NOCREATEDB NOREPLICATION PASSWORD {}').format(
-                                     sql.Identifier(login), sql.Literal(verifier.decode())))
+                                     sql.Identifier(login), sql.Literal(password)))
             conn.execute(sql.SQL('GRANT {} TO {} WITH ADMIN FALSE, INHERIT FALSE, SET TRUE').format(
                 sql.Identifier(group), sql.Identifier(login)))
             changes.append((secret, password))
