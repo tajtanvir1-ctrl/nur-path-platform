@@ -1,3 +1,5 @@
+V0.33 repair (2026-12-08): remote readback of candidate e289e4f57f674300c896f1c4984b90efc0b510af exposed duplicated Dart source caused by replacement-string escaping. Corrected token regex declaration and removed duplicated trailing source; verified one run method and label map. Candidate remains unaccepted until repaired exact-source CI. No gate promotion.
+
 # Nur Path V0.33 — mobile session lifecycle hardening candidate
 
 2026-12-08 Asia/Dhaka. Baseline 6c1924c2757934ca03a1aa066b92859ea0ed4da9 (V0.32). Direct authorized Neon child catalog confirms both login roles exist, no superuser, BYPASSRLS or CREATEROLE on the listed application roles. V0.32 protected run 47184143818 previously verified scoped real role/TLS checks; Foundation 47184143812 cancelled, not accepted. No new role provisioning needed. NP-AUTH-001 IN_PROGRESS; NP-CI-001 BACKLOG; independent Gate 01 BLOCKED. 5/7 engineering tasks, 5/46 launch tasks, 0/16 accepted features.

@@ -1060,6 +1060,14 @@
       "status": "CI_PENDING_AT_SUBMISSION",
       "scope": "Mobile local logout clears credential regardless of network failure; explicit remote-revocation uncertainty, malformed bearer denial, disposed-request isolation and client cancellation; three fixture widget tests",
       "limits": "No Flutter/Dart runtime in current container; GitHub DNS failed; connector used. No real provider OTP, logout or revocation claimed. Connected mailbox differs from prior authorized personal test inbox. Prior protected role proof remains scoped. No gate promoted."
+    },
+    {
+      "id": "NP-EV-AUTH001-MOBILE-SESSION-033-REPAIR",
+      "task": "NP-AUTH-001",
+      "baseline": "e289e4f57f674300c896f1c4984b90efc0b510af",
+      "status": "CI_PENDING_AT_SUBMISSION",
+      "scope": "Remote readback detected accidental duplicate Dart source from replacement escaping; reconstructed single class and verified expected anchors. Prior candidate superseded, never accepted.",
+      "limits": "Flutter executable absent; no runtime test claimed. Await exact repaired source CI."
     }
   ]
 }
