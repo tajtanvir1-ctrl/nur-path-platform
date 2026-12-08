@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nur_path/main.dart';
@@ -21,6 +23,66 @@ void main() {
           ['ar', 'ur'].contains(language.languageCode) ? TextDirection.rtl : TextDirection.ltr);
     });
   }
+
+  testWidgets('logout failure clears local session and reports uncertainty', (tester) async {
+    final calls = <String>[];
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: DevelopmentAccount(
+      apiOrigin: Uri.https('fixture.invalid'),
+      requestOverride: (uri, {body, bearer}) async {
+        calls.add(uri.path);
+        if (uri.path.endsWith('/sign-in/email')) return {'token': 'fixture-token'};
+        expect(bearer, 'fixture-token');
+        if (uri.path.endsWith('/sign-out')) throw StateError('fixture failure');
+        return {'id': 'fixture-account', 'roles': ['member']};
+      },
+    ))));
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.text('Account verified'), findsOneWidget);
+    await tester.tap(find.text('Sign out'));
+    await tester.pumpAndSettle();
+    expect(find.text('Signed out locally. Server sign-out was not confirmed.'), findsOneWidget);
+    expect(find.text('Sign in'), findsOneWidget);
+    expect(find.text('Check session'), findsNothing);
+    expect(find.text('Account verified'), findsNothing);
+    expect(calls, ['/neondb/auth/sign-in/email', '/api/v1/account/me', '/neondb/auth/sign-out']);
+  });
+
+  testWidgets('malformed session token never reaches account endpoint', (tester) async {
+    var calls = 0;
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: DevelopmentAccount(
+      apiOrigin: Uri.https('fixture.invalid'),
+      requestOverride: (uri, {body, bearer}) async {
+        calls++;
+        return {'token': 'invalid token'};
+      },
+    ))));
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    expect(calls, 1);
+    expect(find.text('Request failed. Please retry.'), findsOneWidget);
+    expect(find.text('Check session'), findsNothing);
+  });
+
+  testWidgets('disposed sign-in cannot restore session or query account', (tester) async {
+    final pending = Completer<Map<String, dynamic>>();
+    var calls = 0;
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: DevelopmentAccount(
+      apiOrigin: Uri.https('fixture.invalid'),
+      requestOverride: (uri, {body, bearer}) {
+        calls++;
+        return pending.future;
+      },
+    ))));
+    await tester.tap(find.text('Sign in'));
+    await tester.pump();
+    expect(calls, 1);
+    await tester.pumpWidget(const SizedBox.shrink());
+    pending.complete({'token': 'fixture-token'});
+    await tester.pumpAndSettle();
+    expect(calls, 1);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('foundation shows five destinations and navigates', (tester) async {
     await tester.pumpWidget(const NurPathApp(locale: Locale('en')));
