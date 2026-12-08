@@ -1,0 +1,193 @@
+name: Neon development connection verification
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/neon-connection-check.yml', 'backend/app/database_probe.py', 'backend/app/database_config.py', 'backend/app/readiness.py', 'backend/app/main.py', 'backend/app/neon_session.py', 'backend/tests/test_neon_session.py', 'backend/tests/test_readiness.py', 'packages/api-contracts/openapi.json', 'backend/requirements*', 'scripts/check_runtime_database.py', 'scripts/check_account_roles.py', 'scripts/provision_development_account_roles.py', 'backend/app/account_runtime.py', 'backend/app/account_store.py']
+permissions:
+  contents: read
+concurrency:
+  group: neon-development-probe-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  NP_DB_EXPECTED_HOST: ep-blue-hat-bbcq2heq.c-15.us-east-1.aws.neon.tech
+  NP_DB_EXPECTED_DATABASE: neondb
+jobs:
+  network:
+    if: github.event.pull_request.number == 1 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/NP-CORE-001-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify DNS and PostgreSQL TLS without credentials
+        run: |
+          python3 - <<'PY'
+          import os, socket, ssl, struct
+          host = os.environ['NP_DB_EXPECTED_HOST']
+          records = socket.getaddrinfo(host, 5432, type=socket.SOCK_STREAM)
+          if not records:
+              raise RuntimeError('No DNS records')
+          print('PASS: DNS resolution')
+          with socket.create_connection((host, 5432), timeout=15) as sock:
+              print('PASS: TCP connection')
+              sock.sendall(struct.pack('!II', 8, 80877103))
+              if sock.recv(1) != b'S':
+                  raise RuntimeError('PostgreSQL refused TLS')
+              with ssl.create_default_context().wrap_socket(sock, server_hostname=host) as tls:
+                  print('PASS: certificate chain and hostname verification; TLS', tls.version())
+          PY
+      - name: Verify managed Auth rejects missing and invalid sessions
+        run: |
+          python3 - <<'PY'
+          import http.client, json, secrets, ssl
+          host = 'ep-blue-hat-bbcq2heq.neonauth.c-15.us-east-1.aws.neon.tech'
+          for token in (None, secrets.token_hex(32)):
+              conn = http.client.HTTPSConnection(host, timeout=15, context=ssl.create_default_context())
+              try:
+                  headers = {'Accept':'application/json', 'Cache-Control':'no-store'}
+                  if token:
+                      headers['Authorization'] = 'Bearer ' + token
+                  conn.request('GET', '/neondb/auth/get-session?disableCookieCache=true', headers=headers)
+                  response = conn.getresponse()
+                  body = response.read(65537)
+                  assert len(body) <= 65536, 'oversized provider response'
+                  if response.status == 200:
+                      data = json.loads(body)
+                      assert data is None or (isinstance(data,dict) and 'session' in data and data['session'] is None and data.get('user') is None), 'unexpected session'
+                  else:
+                      assert response.status == 401, 'unexpected auth status: ' + str(response.status)
+                  print('PASS: managed Auth rejects ' + ('invalid bearer' if token else 'missing session'))
+              finally:
+                  conn.close()
+          PY
+  authenticated-readonly:
+    if: github.event.pull_request.number == 1 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/NP-CORE-001-foundation'
+    needs: network
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: nur-path-neon-verification
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+      - name: Install pinned probe dependencies without credentials
+        run: |
+          python -m venv .venv-db
+          .venv-db/bin/python -m pip install --only-binary=:all: --no-deps -r backend/requirements-linux-py313.lock -r backend/requirements-db-linux-py313.lock
+          .venv-db/bin/python -m pip check
+      - name: Verify authenticated client TLS and role scope
+        env:
+          SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+          NP_NEON_READONLY_PASSWORD: ${{ secrets.NP_NEON_READONLY_PASSWORD }}
+        run: |
+          .venv-db/bin/python - <<'PY'
+          import os, sys
+          from sqlalchemy.engine import URL
+          sys.path.insert(0, 'backend')
+          from app.database_probe import probe_runtime_database
+          password = os.environ.get('NP_NEON_READONLY_PASSWORD', '')
+          if not password:
+              print('BLOCKED: protected environment secret is not configured', file=sys.stderr)
+              raise SystemExit(1)
+          host = os.environ['NP_DB_EXPECTED_HOST']
+          database = os.environ['NP_DB_EXPECTED_DATABASE']
+          url = URL.create('postgresql+psycopg', username='nurpath_app',
+                           password=password, host=host, port=5432, database=database,
+                           query={'sslmode':'verify-full','sslrootcert':'system'})
+          import psycopg
+          try:
+              with psycopg.connect(host=host, dbname=database, user='nurpath_app', password=password,
+                                  port=5432, sslmode='verify-full', sslrootcert='system', connect_timeout=10) as check:
+                  print('DIAGNOSTIC: driver connection established; client TLS:', bool(check.pgconn.ssl_in_use))
+          except Exception as exc:
+              category = 'connection_other'
+              for needle, label in [('password authentication failed','authentication'), ('root certificate','ca_configuration'), ('certificate verify failed','certificate_validation'), ('sslrootcert','ca_configuration'), ('timeout','timeout')]:
+                  if needle in str(exc).lower():
+                      category = label
+                      break
+              print('DIAGNOSTIC:', category, type(exc).__name__, 'SQLSTATE:', getattr(exc, 'sqlstate', None))
+              raise SystemExit(1) from None
+          try:
+              probe_runtime_database(url.render_as_string(hide_password=False),
+                                     expected_host=host, expected_database=database)
+          except Exception:
+              print('FAIL: authenticated development database probe', file=sys.stderr)
+              raise SystemExit(1) from None
+          print('PASS: authenticated client TLS and read-only database role scope')
+          from fastapi.testclient import TestClient
+          from app.main import app
+          os.environ.update(NP_ENV='development', NP_DB_READINESS_ENABLED='1',
+                            NP_DB_RUNTIME_URL=url.render_as_string(hide_password=False))
+          with TestClient(app) as client:
+              response = client.get('/api/v1/health/ready')
+              assert response.status_code == 200 and response.json() == {'status': 'ready'}, 'live readiness failed'
+              print('PASS: real Neon FastAPI readiness HTTP 200')
+              os.environ['NP_DB_EXPECTED_HOST'] = 'invalid.example.invalid'
+              response = client.get('/api/v1/health/ready')
+              assert response.status_code == 503 and response.json() == {'status': 'not_ready'}, 'unsafe target not rejected'
+              os.environ['NP_DB_EXPECTED_HOST'] = host
+              os.environ['NP_DB_READINESS_ENABLED'] = '0'
+              response = client.get('/api/v1/health/ready')
+              assert response.status_code == 503 and response.json() == {'status': 'not_ready'}, 'disabled readiness not rejected'
+              assert client.get('/api/v1/health/live').json() == {'status': 'alive'}
+              print('PASS: invalid target and disabled readiness return 503; liveness independent')
+          PY
+  account-roles:
+    if: github.event.pull_request.number == 1 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/NP-CORE-001-foundation'
+    needs: network
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: nur-path-neon-verification
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+      - name: Install pinned probe dependencies without credentials
+        run: |
+          python -m venv .venv-db
+          .venv-db/bin/python -m pip install --only-binary=:all: --no-deps -r backend/requirements-linux-py313.lock -r backend/requirements-db-linux-py313.lock
+          .venv-db/bin/python -m pip check
+      - name: Provision missing isolated development logins
+        env:
+          SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NP_PROVISION_PRESTAGED: '1'
+          NP_NEON_IDENTITY_PASSWORD: ${{ secrets.NP_NEON_IDENTITY_PASSWORD }}
+          NP_NEON_MEMBER_PASSWORD: ${{ secrets.NP_NEON_MEMBER_PASSWORD }}
+        run: .venv-db/bin/python scripts/provision_development_account_roles.py
+      - name: Inspect runtime role presence on the development database
+        env:
+          SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+          NP_NEON_READONLY_PASSWORD: ${{ secrets.NP_NEON_READONLY_PASSWORD }}
+        run: |
+          .venv-db/bin/python - <<'PYTHON'
+          import os, sys
+          import psycopg
+          names = ('nurpath_identity_login', 'nurpath_member_login')
+          try:
+              with psycopg.connect(host=os.environ['NP_DB_EXPECTED_HOST'], dbname='neondb',
+                                   user='nurpath_app', password=os.environ['NP_NEON_READONLY_PASSWORD'],
+                                   sslmode='verify-full', sslrootcert='system', connect_timeout=10) as conn:
+                  with conn.cursor() as cur:
+                      cur.execute('SET TRANSACTION READ ONLY')
+                      cur.execute('SELECT rolname FROM pg_roles WHERE rolname IN (%s,%s)', names)
+                      found = {row[0] for row in cur}
+                  for name in names:
+                      print(name, 'PRESENT' if name in found else 'ABSENT')
+          except Exception:
+              sys.exit('FAIL: read-only role catalog query unavailable')
+          PYTHON
+      - name: Verify separate authenticated account roles
+        env:
+          SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+          NP_ENV: development
+          NP_ACCOUNT_RUNTIME_ENABLED: '1'
+          NP_NEON_IDENTITY_PASSWORD: ${{ secrets.NP_NEON_IDENTITY_PASSWORD }}
+          NP_NEON_MEMBER_PASSWORD: ${{ secrets.NP_NEON_MEMBER_PASSWORD }}
+        run: .venv-db/bin/python scripts/check_account_roles.py

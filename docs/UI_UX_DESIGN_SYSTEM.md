@@ -1,0 +1,13 @@
+# Design system V0.1 — proposed, not rendered or native-tested
+
+Premium quiet Islamic editorial aesthetic. Tokens: emerald #123D32, forest #397A62, muted gold #B89A5B, ivory #F7F5ED, sage #DEE4D8, ink #182820. Gold is decorative by default; do not use it for small text without contrast checks. 4/8/12/16/24/32 spacing; 12/16/24 radius; 48dp touch targets; semantic focus, dynamic type, reduced motion, explicit error labels. Validate licensed Bangla/Arabic/Urdu fonts and Arabic shaping. Dark palette requires independent contrast testing.
+
+Primary tabs Home, Quran, Worship, Nur AI, More. Keep prayer and Quran access free. Home: next prayer (method/timezone), continue reading, daily Ayat, practice, journeys. Quran: Surah/Juz list, reader, translation/Tafsir, audio, downloads. Worship: prayer/Qibla, Dua/Azkar, habit records. Nur AI: evidence-linked chat, consented Tajweed recording, journeys and Imam escalation. More: halal hub, community, shorts, subscription, privacy and language. No fake religious text, statistics, live prayer time or scholar badges in mockups.
+
+Common components: app bar, tab shell, offline banner, async state, content provenance chip, prayer card, reader controls, audio progress, accessible recording consent, evidence panel, private status timeline, plan card. Every screen needs loading, empty, error, offline, permission denial, retry and appropriate back/deep-link state. Use verified religious text only. No native build or visual review performed yet.
+
+## V0.15 implementation candidate — 2026-11-29
+Shared palette tokens and light/dark theme implemented in apps/mobile/lib/main.dart; emerald/ivory/ink/sage light scheme, seed-derived dark scheme, decorative gold rule. Five existing navigation destinations, localized titles and explicit development-only preview cards retained. Rail at >=840 logical px width and >=600 height unless large text; compact bottom navigation otherwise, selected-only labels below 360px or text scale >=1.5. Selection preserved in shell state across resize. Candidate widget suite: all five destinations, four locale directions, adaptive resize and dark theme. No religious text, live data or product functionality. CI and visual/native accessibility testing pending. No full design system or feature acceptance implied.
+
+## V0.16 scoped foundation verified
+Run 46236965602: 10 source and 10 staged tests pass, zero analyzer issues. New cases cover 320px Urdu RTL, 200% text scale, and contrast >=4.5 for four selected color pairs in both themes. See NP-UI-001_ACCEPTANCE.md, SCREEN_INVENTORY.md and NAVIGATION_MAP.md. Scope is shell and design tokens only; real device/manual accessibility, fonts, full contrast and all domain screen states remain release requirements.
